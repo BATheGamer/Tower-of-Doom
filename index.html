@@ -246,6 +246,9 @@ button.av{padding:0;cursor:pointer;color:var(--ink)}.slotb{display:flex;align-it
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ladder span{padding:4px 0;background:#0f0b1b;border:2px solid var(--line);border-radius:8px;opacity:.6}.ladder b{display:block;font-size:12px}.ladder .lit{opacity:1;border-color:#4cc9f0;box-shadow:0 0 8px #4cc9f088}
 .curse{margin:0;padding:6px;font-weight:700;background:#3b0f2e;border:2px dashed #f0abfc;border-radius:10px}
 .bob{animation:bob 1.6s ease-in-out infinite alternate}.bob.b2{animation-delay:-.8s}@keyframes bob{to{transform:translateY(-7px)}}.ember{animation:flick .8s ease-in-out infinite alternate}@media (prefers-reduced-motion:reduce){.bob,.ember{animation:none}}
+.gmo.dice{background:#05030a99}.dcb{width:auto;min-width:230px;padding:22px}
+.ptoast{position:fixed;left:50%;top:38%;z-index:950;padding:16px 24px;text-align:center;pointer-events:none;background:#221a36;border:3px solid var(--acc);border-radius:18px;box-shadow:0 0 30px #e9b949aa;animation:ptoast 1.7s both}.ptoast i{display:block;font:normal 56px/1.1 system-ui}.ptoast small{display:block;color:var(--mut)}
+@keyframes ptoast{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-70%)}}
 </style>
 </head>
 <body>
@@ -368,7 +371,7 @@ const SO0=[32,28,20,13,7],SO1=[8,16,28,28,20],SU=.3; // shop odds: better rariti
 const shopOdds=()=>{const p=Math.min(1,(g.fl/9+g.tw-1)/3);return SO0.map((v,i)=>v+(SO1[i]-v)*p);};
 const OA=[52,28,13,7,0],OB=[10,20,35,25,10],EL=[0,0,0,65,35]; // card odds: drafting and normal battles (OA), boss battles (OB), final boss reward (EL: Epic or Legendary only). Shops use WT below
 const WT=f=>{const t=Math.min(1,f/9);return W.map((w,i)=>w+(WE[i]-w)*t);};
-const CAPK=["cheap","luck","gold"],capd=i=>isU(i)&&g&&g.deck&&Object.keys(CARDS[i][5]).some(k=>CAPK.includes(k))&&g.deck.filter(m=>m.i==i).length>=2; // shop/risk Utility cards: max 2 copies
+const capd=i=>isU(i)&&g&&g.deck&&!Object.keys(CARDS[i][5]).some(k=>/^cat/.test(k))&&g.deck.filter(m=>m.i==i).length>=2; // every Utility card except category pacts: max 2 copies
 function draw(f,n,t,u){n=n||3;const o=[],w=t||WT(f);while(o.length<n){let x=Math.random()*100,r=0;while(r<4&&x>=w[r]){x-=w[r];r++;}
  const wu=Math.random()<(u==null?UP:u),all=CARDS.map((c,i)=>i).filter(i=>CARDS[i][2]==r&&!o.includes(i)&&!capd(i));let p=all.filter(i=>isU(i)==wu);if(!p.length)p=all;if(p.length)o.push(p[rnd(0,p.length-1)]);}return o;}
 function mkMap(){const m=[];
@@ -388,7 +391,7 @@ function eDeck(cat,f,boss,fb,tb){const x=f*.17+tb*.25+(boss?.25+tb*.25:0)+(fb?.3
  const pick=r=>{if(!bag[r]||!bag[r].length)bag[r]=CARDS.map((c,i)=>i).filter(i=>CARDS[i][2]==r&&CARDS[i][4]==cat);return bag[r].splice(rnd(0,bag[r].length-1),1)[0];};
  const tw=tb+1;if(fb?tw>=9:boss?tw>=6:tw>=7){const U=uqOf(cat);for(let j=0;j<8;j++)d.push(fb?U[rnd(0,U.length-1)]:boss?(Math.random()<.5?pick(4):U[rnd(0,U.length-1)]):pick(rnd(3,4)));return d;} // late towers: no weak filler. Normal = all Epic+, big = all Legendary+, final boss = all Unique
  for(let j=0;j<7;j++)d.push(pick(Math.random()<pc?cap:Math.max(0,Math.min(cap,Math.round(x+(Math.random()+Math.random()-1)*1.2)))));
- for(let j=rnd(1,2);j>0;j--)d.push(pick(rnd(0,1))); // 1 or 2 extra low-rarity cards (Common or Uncommon) for every enemy
+ {const top=Math.max(...d.map(c=>CARDS[c][2])),lo=Math.max(boss?1:0,top-1);for(let j=rnd(1,2);j>0;j--)d.push(pick(lo));} // 1 or 2 extra cards one rarity below the deck's best (bosses never get Commons)
  return d;}
 function enemy(boss){const f=g.fl,tb=g.tw-1,fb=g.node.t=="f",hp=Math.max(1,Math.round((HB+f*HF+(fb?HX:boss?HM:0))*(1+HT*tb)*(1-Math.min(.6,ut("ehp"))))),cat=g.node.c!=null?g.node.c:CF[f%5],nm=fb?FB[cat]:ENC[cat][Math.min(4,f>>1)];
  delete g.sh.e;g.out=0;g.rd=0;g.bu=0;g.fu=0;g.st=0;g.ls=g.note=null;g.lim=boss?Math.round((fb?LF:LM)*(1+HT*tb)):0;
@@ -496,6 +499,7 @@ function resolve(k){let m=bsv(g.my)[k],lh=0;const t=ev(g.ec)[k],e=g.e,sp=e.sp||[
  if(g.bleed){g.hp=Math.max(0,g.hp-3);r+=" 🩸 You bleed 3.";}if(sp.includes("regen")&&e.hp>0){e.hp=Math.min(e.mx,e.hp+Math.ceil(e.mx*.02));r+=" It regenerates.";}say(r);g.res={w:m>t?"you":m<t&&!dr?"bot":"tie",d:dd};g.phase="reveal";const gg=g;
  setTimeout(()=>{if(g!==gg||g.phase!="reveal")return;g.out=1;R();setTimeout(()=>{if(g===gg&&g.phase=="reveal")next();},350);},2300);}
 function next(){if(g.phase!="reveal")return;
+ if(g.e.hp<=0&&!g.e.rv&&eut("revive")){g.e.rv=1;g.e.hp=Math.round(g.e.mx*eut("revive"));say("😇 "+g.e.n+" revives with "+g.e.hp+" HP!");}
  if(cr("phoenix")&&(g.hp==0||(g.lim&&g.rd>=g.lim&&g.e.hp>0)))phoenix();
  if(g.hp==0){const ri=g.deck.findIndex(m=>fxo(m).revive);if(ri>=0){const m=g.deck.splice(ri,1)[0],h=Math.max(1,Math.round(g.mx*fxo(m).revive));g.hp=h;say("✨ "+CARDS[m.i][0]+" revived you with "+h+" HP!");}}
  if(g.hp==0&&g.rev&&g.rev.length){const h=Math.max(1,Math.round(g.mx*g.rev.shift()));g.hp=h;say("🔥 Your passive revived you with "+h+" HP!");}
@@ -570,7 +574,7 @@ const CM=Object.fromEntries(CMP.map(c=>[c[0],c])),CR=PRA.concat("Mythic"),ccol=r
 function abOk(n){if(!n)return g.pets.some(x=>abOk(x));if(g.ux[n])return false;if(g.am&&"shell fang draw double ten five boar ox".includes(CM[n][3]))return false;const k=CM[n][3],p=g.phase,live=p=="pick"||p=="botpick";
  if(k=="phoenix")return false;if(k=="undo")return !!g.ls&&(live||p=="fall");if(!live)return false;
  if(k=="peek")return p=="pick";if(k=="heal15")return g.hp<g.mx;if(k=="steal")return g.e.deck.length>1;return true;}
-function useAb(n){n=n||g.pets.find(x=>CM[x][3]=="undo");if(!n||!abOk(n))return;const c=CM[n],k=c[3],e=g.e;g.ux[n]=1;const was=g.note;g.note=null;say(c[1]+" "+c[0]+" used its ability!");
+function useAb(n){n=n||g.pets.find(x=>CM[x][3]=="undo");if(!n||!abOk(n))return;const c=CM[n],k=c[3],e=g.e;g.ux[n]=1;toast(c[1],c[0],c[4]);const was=g.note;g.note=null;say(c[1]+" "+c[0]+" used its ability!");
  if(k=="peek")g.peek=g.bseen=1;
  else if(k=="redraw"){const L=g.deck.filter(m=>!isU(m.i)&&m!==g.my);if(L.length)g.my=L[rnd(0,L.length-1)];}
  else if(k=="heal"){const hl=Math.round(g.mx*.6),rm=g.mx-g.hp;g.hp+=Math.min(hl,rm);g.ov=(g.ov||0)+Math.max(0,hl-rm);}else if(k=="heal15")g.hp=Math.min(g.mx,g.hp+Math.round(g.mx*.12));else if(k=="frost")e.hp=Math.max(1,e.hp-Math.round(e.hp*.25));
@@ -582,6 +586,7 @@ function useAb(n){n=n||g.pets.find(x=>CM[x][3]=="undo");if(!n||!abOk(n))return;c
 function phoenix(){const e=g.e,d=Math.ceil(e.mx*.10),more=g.lim&&g.lim-g.rd<6;g.ux["Sun Phoenix"]=1;g.hp=Math.max(g.hp,Math.round(g.mx*.75));e.hp=Math.max(0,e.hp-d);if(more)g.lim+=6;say("🦚 Sun Phoenix revives you and burns "+e.n+" for "+d+(more?", with 6 more rounds!":"!"));g.note="<b>🦚 Sun Phoenix revived you</b><p class=\"m\">The enemy took "+d+" damage"+(more?" and you gained 6 rounds":"")+".</p>";}
 function mReveal(c,had){let d=document.getElementById("mr");if(!d){d=document.createElement("div");d.id="mr";document.body.appendChild(d);}d.className="mr";
  d.innerHTML='<div class="mrb"><div class="mrs">🌟 MYTHIC 🌟</div><div class="mre">'+c[1]+'</div><b>'+c[0]+'</b><p>'+c[4]+'</p><p class="m">'+(had?"Already owned: converted to 💎 5,000.":"Added to your companions. Equip it in the Play tab.")+'</p><button class="b" onclick="document.getElementById(\'mr\').remove()">Continue</button></div>';}
+function toast(e,n,t){const d=document.createElement("div");d.className="ptoast";d.innerHTML="<i>"+e+"</i><b>"+n+"</b><small>"+t+"</small>";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}
 function mythic(){const L=CMP.filter(c=>c[2]==6),c=L[rnd(0,L.length-1)],had=!!SV.cmp[c[0]];if(had){SV.gems+=5000;say("🌟 Another "+c[0]+": converted to 💎 5,000!");}else{SV.cmp[c[0]]=1;say("🌟 MYTHIC! "+c[1]+" "+c[0]+" joined you. Equip it in the Play tab.");}sav();rain(GOOD,60);mReveal(c,had);}
 function cmpUI(){return g.pets.map(n=>{const c=CM[n];return '<div class="cpn" style="--rc:'+ccol(c[2])+'"><div class="ce">'+c[1]+"</div><b>"+n+"</b><small>"+c[4]+'</small><button class="ib" '+(abOk(n)?"":"disabled ")+'onclick="useAb(\''+n+'\')">'+(g.ux[n]?(g.am==c[3]?"Armed":"Used"):c[3]=="phoenix"?"Automatic":"Use ability")+"</button></div>";}).join("");}
 const ctag=r=>'<b style="color:'+ccol(r)+'">'+CR[r]+"</b>",crow=(c,extra,btn)=>'<div class="mt" style="align-items:center"><span>'+c[1]+" <b>"+c[0]+"</b> "+ctag(c[2])+extra+'<br><span class="m">'+c[4]+"</span></span>"+btn+"</div>",owned=()=>CMP.filter(c=>SV.cmp[c[0]]).sort((a,b)=>b[2]-a[2]);
@@ -665,16 +670,16 @@ function savesHtml(){return (STORE_OK?"":"<p><b>⚠️ Your browser is blocking 
   return '<div class="slotb'+(n==SLOT?" on":"")+'"><div class="srow"><input maxlength="20" aria-label="Name of slot '+n+'" value="'+esc(slotName(n))+'" onchange="renameSlot('+n+',this.value)">'+(n==SLOT?"<b>Playing</b>":'<button class="ib" onclick="useSlot('+n+')">Load</button>')+'</div><div class="bar"><u style="width:'+pc+'%"></u><span>'+pc+"% complete</span></div><small>"+(d?"💎 "+num(d.gems||0):"Empty")+"</small></div>";}).join("")+
  '<p class="m">Tap a name to rename it. Saves stay in this browser.</p><div class="dbs"><button class="ib" onclick="pop({unlock:1})">🔓 Unlock all</button><button class="ib" onclick="pop({clear:1})">🗑️ Clear save</button></div>';}
 // ---- side modes: Gem Pit (push your luck) and Cursed Duel (once a day)
-const PIT=[60,110,220,450,900],PITFEE=120,DUELPAY=300,DUELBONUS=100,DUELTRIES=3;
+const PIT=[50,60,110,230,450],PDEST=30,PITFEE=120,DUELPAY=300,DUELBONUS=100,DUELTRIES=3;
 // stage tiers [safe door, risky door]: fl = strength, b = big battle, ab = abilities, el = full deck (e Epic+, l Legendary+, u Unique), un = enemy Utility copies
 const PITDECK=[10,30,35,20,5];
 const SPOIL=[[20,35,30,12,3],[10,30,35,20,5],[5,20,35,30,10],[0,10,30,40,20]]; // card boon odds improve each stage
-const TIER=[[{fl:3,b:0,ab:0,el:"",un:0},{fl:5,b:0,ab:0,el:"",un:0}],[{fl:4,b:0,ab:0,el:"",un:0},{fl:5,b:0,ab:1,el:"e",un:1}],[{fl:5,b:0,ab:0,el:"",un:1},{fl:5,b:0,ab:1,el:"e",un:1}],[{fl:1,b:1,ab:1,el:"e",un:0},{fl:3,b:1,ab:2,el:"e",un:1}],[{fl:3,b:1,ab:1,el:"e",un:1},{fl:4,b:1,ab:3,el:"l",un:2}]],DUELTIER={fl:1,b:1,ab:2,el:"e",un:0};
+const TIER=[[{fl:4,b:0,ab:0,el:"",un:0},{fl:7,b:0,ab:0,el:"",un:1}],[{fl:6,b:0,ab:0,el:"",un:1},{fl:8,b:0,ab:1,el:"e",un:3}],[{fl:9,b:0,ab:0,el:"",un:5},{fl:10,b:0,ab:1,el:"e",un:6}],[{fl:7,b:1,ab:1,el:"e",un:4},{fl:9,b:1,ab:2,el:"e",un:5}],[{fl:8,b:1,ab:2,el:"e",un:5},{fl:10,b:1,ab:3,el:"l",un:6}]],DUELTIER={fl:1,b:1,ab:2,el:"e",un:0};
 const CURSES=["🐾 No pets","💔 You start at half HP","⚔️ Your cards lose 2 from every stat","🩸 You lose 3 HP every round","🧰 The boss carries 3 gear cards"],DL={"":"Mixed deck",e:"Epic+ deck",l:"Legendary+ deck",u:"Unique deck"};
 const today=()=>new Date().toLocaleDateString("en-CA"),dayN=()=>Math.floor(Date.parse(today())/864e5),curseDay=()=>{const a=dayN()%5;return [a,(a+1+Math.floor(dayN()/5)%4)%5];},duelLeft=()=>{const d=SV.duel;return d&&typeof d=="object"&&d.d==today()?(d.w?0:DUELTRIES-d.n):DUELTRIES;};
 const PITART='<svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="90" fill="#10183a"/><ellipse cx="100" cy="66" rx="86" ry="22" fill="#6b5a4a"/><ellipse cx="100" cy="66" rx="72" ry="16" fill="#05030a"/><g class="bob"><path d="M82 30l10-12h16l10 12-18 24z" fill="#4cc9f0"/><path d="M82 30h36M92 18l8 36 8-36" stroke="#d8f6ff" fill="none"/></g><g class="bob b2"><path d="M46 46l6-8h10l6 8-11 14z" fill="#f0abfc"/><path d="M134 40l7-9h11l7 9-12.5 16z" fill="#ffd977"/></g></svg>',
 DUELART='<svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="90" fill="#230a1e"/><path class="ember" d="M48 90C26 62 58 56 52 28C72 42 68 56 80 58C76 34 94 24 100 2C108 24 126 34 120 58C134 56 128 40 148 28C142 56 176 62 152 90Z" fill="#8b35e8"/><path d="M100 24c-19 0-29 12-29 27 0 10 5 14 10 17v12h38V68c5-3 10-7 10-17 0-15-10-27-29-27z" fill="#eadfc5"/><circle cx="89" cy="51" r="8" fill="#230a1e"/><circle cx="111" cy="51" r="8" fill="#230a1e"/><circle class="ember" cx="89" cy="51" r="3" fill="#ff4d6a"/><circle class="ember" cx="111" cy="51" r="3" fill="#ff4d6a"/><path d="M100 58l-5 9h10zM91 70v10M100 70v10M109 70v10" stroke="#230a1e" stroke-width="3" fill="#230a1e"/></svg>';
-const ladder=n=>'<div class="ladder">'+PIT.map((v,i)=>'<span class="'+(i<n?"lit":"")+'">💎<b>'+v+"</b></span>").join("")+"</div>";
+const ladder=n=>'<div class="ladder">'+PIT.map((v,i)=>'<span class="'+(i<n?"lit":"")+'">💎<b>+'+v+"</b></span>").join("")+"</div>";
 function modesHtml(){const left=duelLeft(),[a,b]=curseDay(),lair=(col,art,t,body,off,fn,btn)=>'<article class="lair" style="--lc:'+col+'">'+art+"<div><h3>"+t+"</h3>"+body+'<button class="go" '+(off?"disabled ":"")+'onclick="startMode(\''+fn+'\')">'+btn+"</button></div></article>";
  return '<section class="depths"><h2>Treasure Depths</h2>'+lair("#4cc9f0",PITART,"The Gem Pit",ladder(5)+'<p class="m">Pick doors, scout foes, cash out when you dare.</p>',SV.gems<PITFEE,"pit","Descend for 💎 "+PITFEE)+lair("#a855f7",DUELART,"The Cursed Duel",'<p class="curse">'+CURSES[a]+'</p><p class="curse">'+CURSES[b]+'</p><p class="m">Today’s boss: '+FB[CF[dayN()%5]][0]+". "+left+" of "+DUELTRIES+" tries left. Win 💎 "+DUELPAY+", +💎 "+DUELBONUS+" with half HP left.</p>",!left,"duel",left?"Accept the curses":"No tries left")+"</section>";}
 function mkFoe(t,cat,fb,sp){const lg=g.log.slice();g.fl=t.fl;g.node={t:fb?"f":t.b?"b":"n",c:cat};enemy(!!t.b||fb);g.log=lg;const e=g.e;e.un=t.un;e.uc=t.un?CARDS.find(c=>c[4]==4&&c[5]["cat"+cat]>0):null;e.lim=g.lim;e.fb=fb;e.dl=DL[t.el];
@@ -685,24 +690,32 @@ function nextDoors(){g.shr=0;const T=TIER[g.n],c=()=>CF[rnd(0,4)];g.doors=[mkFoe
 function startMode(m){const duel=m=="duel";if(g||(duel?duelLeft()<=0:SV.gems<PITFEE))return;
  if(duel){const d=SV.duel&&typeof SV.duel=="object"&&SV.duel.d==today()?SV.duel:{d:today(),n:0,w:0};d.n++;SV.duel=d;}else SV.gems-=PITFEE;sav();begin();
  const O=PITDECK;g.mode=m;g.n=0;g.pay=0;g.prize=0;g.deck=draw(0,6,O,0).concat(draw(0,2,O,1)).map(i=>({i,u:0}));
- if(!duel){g.eq=[];g.rev=[];g.mx=g.hp=100;nextDoors();return;}
+ if(!duel){g.phase="pitclass";R();return;}
  const cs=curseDay();if(cs.includes(0))g.pets=[];if(cs.includes(1))g.hp=Math.ceil(g.mx/2);if(cs.includes(2))g.dc=1;if(cs.includes(3))g.bleed=1;
  const e=mkFoe(DUELTIER,CF[dayN()%5],true,[SP[(dayN()*3)%SP.length],SP[(dayN()*3+3)%SP.length]]);if(cs.includes(4)){const P=EPOOL();e.xu=[0,1,2].map(()=>P[rnd(0,P.length-1)]);}useFoe(e);}
 function modeEnd(won){const pit=g.mode=="pit";g.won=won;
  if(won){const e=g.e;gotE(e.key);if(e.sp&&e.sp.length)SV.ab[e.key]=[...new Set((SV.ab[e.key]||[]).concat(e.sp))];
-  if(pit){g.n++;g.prize=Math.round(PIT[g.n-1]*(g.rk?1.5:1))-g.pay;if(g.n<5){g.opts=draw(4,3,SPOIL[g.n-1],0);g.phase="pitup";R();return;}g.over=1;SV.gems+=g.prize;}
+  if(pit){g.n++;g.prize+=Math.round(PIT[g.n-1]*(g.rk?2:1));if(g.n<5){g.opts=draw(4,3,SPOIL[g.n-1],0);g.uopts=PUPOOL(g.cls).filter(i=>!capd(i)).sort(()=>Math.random()-.5).slice(0,3);g.phase="pitup";R();return;}g.over=1;SV.gems+=g.prize;}
   else{g.over=1;g.prize=DUELPAY+(g.hp>=g.mx/2?DUELBONUS:0);SV.gems+=g.prize;SV.duel.w=1;SV.q.fb=SV.q.fb||{};SV.q.fb[e.key]=1;}}
  else{g.over=1;g.prize=0;}
  sav();g.phase="pit";R();}
 function cashOut(){if(g.phase!="pit"||g.over||!g.n)return;g.over=1;SV.gems+=g.prize;sav();R();}
+const PUPOOL=c=>CARDS.map((x,i)=>i).filter(i=>isU(i)&&!Object.keys(CARDS[i][5]).some(k=>["cheap","gold","luck","heal"].includes(k)||(/^cat/.test(k)&&k!="cat"+c))),PCLASS=[[0,"🏰","Kingdom","Knights and steady fighters."],[1,"🌲","Wild","Beasts and tricksters."],[2,"🔮","Arcane","Mages and spellcraft."]];
+function classHtml(){return "<h1>Choose your class</h1>"+'<p class="m">You get every Common to Legendary card of your class, plus 2 random Utility cards.</p><div class="grid">'+PCLASS.map(([c,em,n,d])=>'<button class="cb" onclick="pitClass('+c+')"><div class="big">'+em+"</div><b>"+n+"</b><small>"+CARDS.filter((x,i)=>x[4]==c&&x[2]<=4&&!isU(i)).length+" cards. "+d+"</small></button>").join("")+"</div>";}
+function pitClass(c){if(g.phase!="pitclass")return;g.cls=c;const P=PUPOOL(c).sort(()=>Math.random()-.5).slice(0,2);g.deck=CARDS.map((x,i)=>i).filter(i=>CARDS[i][4]==c&&CARDS[i][2]<=4&&!isU(i)).concat(P).map(i=>({i,u:0}));say("⚔️ You chose the "+PCLASS[c][2]+" class.");nextDoors();}
 function pitGet(i){if(g.phase!="pitup")return;const c=g.opts[i];g.deck.push({i:c,u:0});say("🃏 You took "+CARDS[c][0]+".");nextDoors();}
-function pitSharp(j){if(g.phase!="pitup"||!canUp(g.deck[j]))return;g.deck[j].u++;say("⬆️ "+CARDS[g.deck[j].i][0]+" sharpened.");nextDoors();}
+function pitGetU(i){if(g.phase!="pitup")return;const c=g.uopts[i];g.deck.push({i:c,u:0});say("🧰 You took "+CARDS[c][0]+".");nextDoors();}
+function pitSharp(j,el){const m=g.deck[j];if(g.phase!="pitup"||g.busy||!m||!canUp(m))return;if(el&&!calm()){g.busy=1;const r=el.getBoundingClientRect(),gg=g;el.classList.add("lvl");burst(r.left+r.width/2,r.top+r.height/2,UPC,28,240,-40,10,24);setTimeout(()=>{if(g===gg){g.busy=0;pitSharp2(j);}},950);return;}pitSharp2(j);}
+function pitSharp2(j){const m=g.deck[j];m.u++;say("⬆️ "+CARDS[m.i][0]+" sharpened to +"+m.u+" (all stats +2).");g.upd=m;g.upa=1;g.phase="upgd";R();}
+function pitDel(j,el){const m=g.deck[j];if(g.phase!="pitdes"||g.busy||!m||g.prize<=PDEST||g.deck.length<=5)return;const fin=()=>{g.deck.splice(j,1);g.prize-=PDEST;say("🔥 You destroyed "+CARDS[m.i][0]+" for 💎 "+PDEST+".");g.phase="pit";R();};
+ if(el&&!calm()){g.busy=1;const r=el.getBoundingClientRect(),gg=g;el.classList.add("burn");burst(r.left+r.width/2,r.top+r.height/2,FIRE,24,220,-90,10,24);setTimeout(()=>{if(g===gg){g.busy=0;fin();}},800);return;}fin();}
+function desHtml(){return "<h1>🗑️ Destroy a card</h1>"+'<div class="card"><p>Each card costs <b>💎 '+PDEST+"</b> from the pot ("+g.prize+' left). Keep at least 5 cards.</p><div class="grid">'+g.deck.map((m,j)=>cardBtn(m,"pitDel("+j+",this)","🔥 💎 "+PDEST,g.prize<=PDEST||g.deck.length<=5)).join("")+'</div><button class="b" onclick="g.phase=\'pit\';R()">← Back</button></div>';}
 function enter(d){if(g.phase!="pit"||g.over)return;g.rk=d;useFoe(g.doors[d]);}
-function shrine(){const c=Math.max(10,Math.round(g.prize*.25));if(g.phase!="pit"||g.over||g.shr||!g.n||g.hp>=g.mx||g.prize<=c)return;g.prize-=c;g.pay+=c;g.shr=1;g.hp=Math.min(g.mx,g.hp+Math.round(g.mx*.4));R();}
-function spoilsHtml(){return "<h1>Stage "+g.n+' cleared!</h1><div class="card"><p>Pick one boon. Pot: <b>💎 '+g.prize+'</b></p><div class="grid">'+g.opts.map((c,i)=>cardBtn({i:c,u:0},"pitGet("+i+")")).join("")+'</div><p class="m">Or sharpen a card (+2 to every stat):</p><div class="grid">'+g.deck.map((c,j)=>canUp(c)?cardBtn(c,"pitSharp("+j+")"):"").join("")+"</div></div>";}
+function shrine(){const c=Math.max(10,Math.round(g.prize*.25));if(g.phase!="pit"||g.over||g.shr||!g.n||g.hp>=g.mx||g.prize<=c)return;g.prize-=c;g.shr=1;g.hp=Math.min(g.mx,g.hp+Math.round(g.mx*.4));R();}
+function spoilsHtml(){return "<h1>Stage "+g.n+' cleared!</h1><div class="card"><p>Pick one boon. Pot: <b>💎 '+g.prize+'</b></p><p class="m">🃏 A new card</p><div class="grid">'+g.opts.map((c,i)=>cardBtn({i:c,u:0},"pitGet("+i+")")).join("")+'</div><p class="m">🧰 A Utility card</p><div class="grid">'+g.uopts.map((c,i)=>cardBtn({i:c,u:0},"pitGetU("+i+")")).join("")+'</div><p class="m">⬆️ Or sharpen a card (+2 to every stat)</p><div class="grid">'+g.deck.map((c,j)=>canUp(c)?cardBtn(c,"pitSharp("+j+",this)"):"").join("")+"</div></div>";}
 function modeHtml(){if(g.over){const d=g.mode=="duel";return "<h1>"+(d?"Cursed Duel":"Gem Pit")+(g.won?" won!":" lost")+'</h1><div class="card"><p>'+(g.prize?"You earned 💎 "+g.prize+".":"No gems this time.")+(d&&!g.won&&duelLeft()?" You have "+duelLeft()+" tries left today.":"")+'</p><button class="go" onclick="again()">Back to the tower</button></div>';}
- const c=Math.max(10,Math.round(g.prize*.25)),door=(d,t,col)=>{const e=g.doors[d];return '<article class="lair" style="--lc:'+col+'"><div><h3>'+t+"</h3><p><b>"+e.em+" "+e.n+"</b><br><small>"+(e.boss?"Big battle, ":"")+e.dl+"</small></p>"+spt(e)+'<p class="m">Win to raise the pot to 💎 '+(Math.round(PIT[g.n]*(d?1.5:1))-g.pay)+'.</p><button class="go" onclick="enter('+d+')">Enter</button></div></article>';};
- return "<h1>"+(g.n?"Stage "+g.n+" cleared":"Choose a door")+'</h1><div class="card">'+ladder(g.n)+"<p>❤️ "+g.hp+"/"+g.mx+(g.n?", pot <b>💎 "+g.prize+"</b>":"")+"</p>"+(g.n?'<button class="go" onclick="cashOut()">Cash out 💎 '+g.prize+'</button><button class="b" '+(g.shr||g.hp>=g.mx||g.prize<=c?"disabled ":"")+'onclick="shrine()">⛲ Shrine: heal 40% for 💎 '+c+"</button>":"")+"</div>"+door(0,"🚪 Safe door","#4cc9f0")+door(1,"🔥 Risky door: pot ×1.5","#ef4444");}
+ const c=Math.max(10,Math.round(g.prize*.25)),door=(d,t,col)=>{const e=g.doors[d];return '<article class="lair" style="--lc:'+col+'"><div><h3>'+t+"</h3><p><b>"+e.em+" "+e.n+"</b><br><small>"+(e.boss?"Big battle, ":"")+e.dl+"</small></p>"+spt(e)+'<p class="m">Win to add 💎 '+Math.round(PIT[g.n]*(d?2:1))+' to the pot.</p><button class="go" onclick="enter('+d+')">Enter</button></div></article>';};
+ return "<h1>"+(g.n?"Stage "+g.n+" cleared":"Choose a door")+'</h1><div class="card">'+ladder(g.n)+"<p>❤️ "+g.hp+"/"+g.mx+(g.n?", pot <b>💎 "+g.prize+"</b>":"")+"</p>"+(g.n?'<button class="go" onclick="cashOut()">Cash out 💎 '+g.prize+'</button><button class="b" '+(g.shr||g.hp>=g.mx||g.prize<=c?"disabled ":"")+'onclick="shrine()">⛲ Shrine: heal 40% for 💎 '+c+'</button><button class="b" '+(g.prize<=PDEST||g.deck.length<=5?"disabled ":"")+'onclick="g.phase=\'pitdes\';R()">🗑️ Destroy a card: 💎 '+PDEST+" from the pot</button>":"")+"</div>"+door(0,"🚪 Safe door","#4cc9f0")+door(1,"🔥 Risky door: pot ×2","#ef4444");}
 function useSlot(n){if(n==SLOT||g)return;try{localStorage.setItem("tod-slot",n);location.reload();}catch(x){}}
 function clearSlot(){try{localStorage.removeItem(SKEY);localStorage.removeItem(RK);}catch(x){}location.reload();}
 function unlockAll(){SV.c=CARDS.map(c=>c[0]);SV.e=enemyNames();PAS.forEach(p=>SV.pas[p[0]]=SV.pas[p[0]]||1);CMP.forEach(c=>SV.cmp[c[0]]=SV.cmp[c[0]]||1);cosKeys().forEach(k=>SV.wd.u[k]=1);
@@ -745,9 +758,9 @@ function R(){cos();let h="";
   else if(p=="map")h+='<h1 class="mh">'+(g.endless?"Endless · Tower "+(g.tw-3):"Tower "+g.tw+" of 3")+'</h1><p class="m" style="text-align:center;margin:0">Choose a highlighted location</p>'+mapHtml()+'<p class="m">'+Object.values(NT).map(t=>t[0]+" "+t[1]).join(" · ")+'</p><p class="m">✨ Bright, labeled stages with a glowing ring are the ones you can choose. Dark, faded ones are out of reach.'+(g.endless&&g.tw-3>=FOG?" 🌫️ Fog of the Void: you only see the stages right after your position.":"")+"</p>"+(g.eq&&g.eq.length?'<p class="m">🧬 Equipped: '+g.eq.map(n=>PM[n][1]+" "+n).join(", ")+"</p>":"")+log+leaveHtml();
   else if(p=="rest")h+="<h1>🛏️ Rest stop</h1>"+log+'<button class="b" onclick="rest(\'h\')">❤️ Heal '+Math.min(Math.round(g.mx*.4),g.mx-g.hp)+" HP</button>"+'<button class="b" onclick="rest(\'u\')">⬆️ Upgrade a card: +2 to all stats (max 20, Unique cards have no limit)</button>';
   else if(p=="upg")h+="<h1>⬆️ Upgrade a card</h1>"+'<div class="grid">'+g.deck.map((m,j)=>{if(isU(m.i))return"";const n=sv({i:m.i,u:m.u+1}),ok=canUp(m);return cardBtn(m,"upg("+j+",this)",ok?"⬆️ "+n.join(" / "):"Maxed",!ok);}).join("")+'</div><button class="b" onclick="g.phase=\'rest\';R()">← Back</button>';
-  else if(p=="upgd"){const m=g.upd,bf=sv({i:m.i,u:m.u-1}),af=sv(m);h+="<h1>⬆️ Upgraded!</h1>"+log+'<div class="slot in" id="upc" style="max-width:220px;margin:12px auto">'+upCard(m,bf)+'</div><p class="m" style="text-align:center">'+ST.map((x,k)=>x.slice(0,3).toUpperCase()+" "+bf[k]+" → "+af[k]).join(" · ")+'</p><button class="b" onclick="toMap()">Continue →</button>';}
+  else if(p=="upgd"){const m=g.upd,bf=sv({i:m.i,u:m.u-1}),af=sv(m);h+="<h1>⬆️ Upgraded!</h1>"+log+'<div class="slot in" id="upc" style="max-width:220px;margin:12px auto">'+upCard(m,bf)+'</div><p class="m" style="text-align:center">'+ST.map((x,k)=>x.slice(0,3).toUpperCase()+" "+bf[k]+" → "+af[k]).join(" · ")+'</p><button class="b" onclick="'+(g.mode?"nextDoors()":"toMap()")+'">Continue →</button>';}
   else if(p=="risk"){h+="<h1>❓ Risk</h1>"+log;
-   if(g.lk===null)h+='<p class="m">Fate is watching. 60% bad luck, 40% good luck.</p><button class="b" onclick="flip()">🎲 Try your luck</button>';
+   if(g.lk===null)h+='<p class="m">Fate is watching. 65% bad luck, 35% good luck.</p><button class="b" onclick="flip()">🎲 Try your luck</button>';
    else{const hp=g.lk?Math.min(Math.round(g.mx*.5),g.mx-g.hp):Math.min(Math.round(g.mx*.25),g.hp-1);
     h+="<h2>"+(g.lk?"🍀 Good luck!":"💀 Bad luck…")+'</h2><p class="m">Choose one:</p><div class="grid">'+cardBtn({i:g.rc,u:0},"riskCard()")+'<button class="cb hb" style="--rc:'+(g.lk?"#4cc17f":"#ef6a6e")+'" onclick="riskHp()"><div class="big">'+(g.lk?"💚":"💔")+"</div><b>"+(g.lk?"Heal "+hp+" HP":"Lose "+hp+" HP")+"</b></button></div>";}}
   else if(p=="shop")h+="<h1>🏪 Shop</h1>"+log+'<p class="m">Buy a card (about 30% of the stock is Utility cards):</p>'+odds(shopOdds())+'<div class="grid four">'+g.stock.map((s,j)=>s?cardBtn({i:s.c,u:0},"buy("+j+")","🪙 "+pr(s),g.gold<pr(s)):'<div class="card m" style="text-align:center;margin:0">Sold</div>').join("")+"</div>"
@@ -757,12 +770,14 @@ function R(){cos();let h="";
   else if(p=="merchant")h+=merchHtml();
   else if(p=="pit")h+=modeHtml();
   else if(p=="pitup")h+=spoilsHtml();
+  else if(p=="pitclass")h+=classHtml();
+  else if(p=="pitdes")h+=desHtml();
   else if(p=="win")h+="<h1>🎉 All 3 towers conquered!</h1>"+log+(g.gem?'<p class="m">💎 +'+g.gem+" gems earned this run.</p>":"")+'<p class="m">Want to keep going? Endless mode keeps climbing new towers at last-tower difficulty.</p><button class="b" onclick="goEndless()">♾️ Enter Endless Mode</button><button class="b" onclick="again()">🏁 End run and play again</button>';
   else{
    h+='<h1 style="font-size:26px;margin:4px 0">'+(g.mode=="pit"?"Gem Pit: fight "+(g.n+1)+" of 5":g.mode?"Cursed Duel":"Tower "+g.tw+" · "+(g.node.t=="f"?"Final boss":"Floor "+(g.fl+1)))+'</h1>'+(g.lim?'<p class="m" style="margin:0 0 4px">⏳ Round '+Math.min(g.rd+(g.phase=="reveal"?0:1),g.lim)+" of "+g.lim+" ("+Math.round(g.lim/2)+" picks each)"+(g.rd>=g.lim-4?" · running out of time!":"")+"</p>":"")+'<div class="tw">'+Array.from({length:10},(_,i)=>'<span class="'+(i<g.fl?"d":i==g.fl?"c":"")+'"></span>').join("")+"</div>"+arena(p=="pick"||p=="botpick"||p=="reveal")+spt(e);
-   if(p=="roll"||p=="rolling"||p=="rolled")h+='<div class="card dc"><div id="die" class="die'+(p=="rolling"?" spin":p=="rolled"?" land":"")+'">'+(p=="rolled"?DIE[g.die-1]:"🎲")+'</div><p class="m" style="text-align:center;margin:4px 0 0;min-height:42px">'+(p=="rolled"?(g.att=="you"?"You pick first!":e.n+" picks first!"):"Rolling to see who picks first…")+"</p></div>";
-   if(g.note)h+='<div class="card" id="note">'+g.note+'<button class="b" onclick="okNote()">OK</button></div>';
-   h+=log;
+   if(p=="roll"||p=="rolling"||p=="rolled")h+='<div class="gmo dice"><div class="gmb dcb"><div id="die" class="die'+(p=="rolling"?" spin":p=="rolled"?" land":"")+'">'+(p=="rolled"?DIE[g.die-1]:"🎲")+'</div><p class="m" style="margin:4px 0 0;min-height:42px">'+(p=="rolled"?(g.att=="you"?"You pick first!":e.n+" picks first!"):"Rolling to see who picks first…")+"</p></div></div>";
+   if(g.note)h+='<div class="gmo"><div class="gmb" id="note">'+g.note+'<button class="go" onclick="okNote()">OK</button></div></div>';
+   h+='<button class="tb sm" onclick="UI.bl=!UI.bl;R()">📜 Battle log '+(UI.bl?"▲":"▼")+"</button>"+(UI.bl?log:"");
    if(p=="pick"&&!g.note)h+="<h2>Tap a stat on your card</h2>";
    else if(p=="botpick"&&!g.note)h+='<p class="m">👾 '+e.n+" is picking an attribute…</p>";
    else if(p=="fall")h+='<h2>💀 That blow would end your run.</h2><button class="b" onclick="useAb()">⏪ Use Time Hare to undo it</button><button class="b" onclick="dead();R()">Accept defeat</button>';
