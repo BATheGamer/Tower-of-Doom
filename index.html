@@ -257,6 +257,35 @@ button.av{padding:0;cursor:pointer;color:var(--ink)}.slotb{display:flex;align-it
 .ccl.won{transform:translateY(-14px) scale(1.1);box-shadow:0 0 44px var(--c2)}.ccl.fade{opacity:.15;transform:scale(.86)}
 .cbs{display:grid;gap:3px;width:100%}.cbs>span{display:grid;grid-template-columns:30px 1fr 20px;gap:5px;align-items:center;font-size:11px}.cbs em{font-style:normal;font-weight:700;text-align:left}.cbs em:last-child{text-align:right}.cbs u{display:block;height:6px;border-radius:3px;background:rgba(0,0,0,.45);overflow:hidden;text-decoration:none}.cbs u i{display:block;height:100%}
 .eqr{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px;text-align:left;border:2px solid var(--rc);border-radius:12px;background:#0f0b1b}.eqr i{font:normal 30px system-ui}.eqr small{display:block;color:var(--mut)}
+.rvx{--g:#ffd977;--w:#fffdf2;--r:#f3ecdc;position:fixed;inset:0;z-index:998;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,6,16,.84);animation:rvbg 2.7s both}
+.rvx.foe{--g:#ff4d6a;--w:#d9b8ff;--r:#4a2560}.rvx.fire{--g:#ff8a1f;--w:#ffd27a;--r:#c0392b}
+.rvx .beam{position:absolute;top:0;bottom:0;left:50%;width:min(300px,80vw);transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.3;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);animation:beam .6s both}
+.rvx .ang{position:relative;width:min(340px,88vw);animation:descend 2.7s both}.rvx svg{width:100%;overflow:visible;filter:drop-shadow(0 0 18px var(--g))}
+.rvx .wl,.rvx .wr{fill:var(--w);stroke:var(--g);stroke-width:2;transform-origin:100px 84px;animation:flapl .55s ease-in-out infinite alternate}.rvx .wr{animation-name:flapr}
+.rvx .robe{fill:var(--r);stroke:var(--g);stroke-width:3}.rvx .trim{stroke:var(--g);stroke-width:3}.rvx .head{fill:#f1c7a0;stroke:var(--g);stroke-width:2}.rvx.foe .head{fill:#b9a7c9}.rvx .eyes{stroke:#3a2418;stroke-width:2.5}.rvx .halo{stroke:var(--g);stroke-width:5}
+.rvx .rvt{position:relative;text-align:center;padding:0 16px;color:#f3ecdc;animation:cin .4s .5s both}.rvx .rvt b{display:block;font:700 30px Almendra,Georgia,serif;color:var(--g);text-shadow:0 0 16px var(--g)}
+.rvx .fth{position:absolute;top:-30px;width:9px;height:24px;border-radius:100% 0 100% 0;background:var(--w);box-shadow:0 0 8px var(--g);animation:fth var(--t) var(--d) linear both}
+.rvx.still,.rvx.still *{animation:none!important}
+@keyframes rvbg{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}@keyframes beam{from{transform:translateX(-50%) scaleX(0)}}
+@keyframes descend{0%{transform:translateY(-70vh) scale(.6)}35%,55%{transform:none}65%{transform:scale(1.14);filter:brightness(1.6)}78%{transform:none}100%{transform:translateY(-40vh);opacity:0}}
+@keyframes flapl{from{transform:rotate(12deg)}to{transform:rotate(-12deg)}}@keyframes flapr{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+@keyframes fth{to{transform:translate(var(--x),110vh) rotate(300deg)}}
+.sbtn{display:flex;gap:8px;margin-top:8px}.sbtn .ib{flex:1}.code{box-sizing:border-box;width:100%;height:96px;resize:none;padding:8px;font:12px ui-monospace,monospace;word-break:break-all;color:#f3ecdc;background:#0f0b1b;border:2px dashed var(--acc);border-radius:10px}
+#app{padding-bottom:64px}
+.sub{position:fixed;z-index:40;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;width:min(360px,calc(100% - 24px));padding:4px;background:#1d1630;border:2px solid var(--acc);border-radius:999px;box-shadow:0 4px 14px #000a}
+.sub button{flex:1;padding:7px 4px;font:700 13px system-ui;color:var(--mut);background:none;border:0;border-radius:999px;cursor:pointer}.sub .on{background:#3b2a5e;color:#fff}
+.relic,.fg{display:flex;gap:10px;align-items:center;width:100%;box-sizing:border-box;text-align:left;color:var(--ink);background:#0f0b1b;border:2px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}.relic{border-style:dashed;cursor:pointer}.relic.on{border:2px solid var(--acc)}.relic i,.fg i{font:normal 30px system-ui}.relic small,.fg small{display:block;color:var(--mut);font-size:12px}.fg span{flex:1;min-width:0}
+.curses{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chip{padding:8px 6px;font:600 13px system-ui;color:var(--ink);background:#0f0b1b;border:2px solid var(--line);border-radius:10px;cursor:pointer}.chip.on{border-color:#ef4444;background:#4a1630;box-shadow:0 0 12px #ef444488}.chip:disabled{opacity:.45;cursor:not-allowed}.chip small{display:block;font-weight:400}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;font-size:12px}.meter span{padding:4px 0;border:2px solid var(--line);border-radius:8px;opacity:.4}.meter b{display:block}.meter .lit{opacity:1;border-color:#e9b949}
+.tn{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;border:2px solid var(--tc);border-radius:12px;background:#0f0b1b;text-align:left}.lair .tn svg{width:80px;height:72px;flex:none;border:0}.tn>div{flex:1;min-width:0}.tn .ib{margin-top:6px}
+.hbar{position:relative;display:block;height:14px;margin:4px 0;border-radius:7px;background:#000a;overflow:hidden}.hbar i{display:block;height:100%;transition:width .5s;opacity:.75}.hbar em{position:absolute;inset:0;font:700 10px/14px system-ui;text-align:center;color:#fff}
+.trophies{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.trophies span{font-size:30px;filter:grayscale(1);opacity:.45}.trophies .won{filter:drop-shadow(0 0 8px #ffd24a);opacity:1}.trophies b,.trophies small{display:block;font-size:11px}
+.arena.hunt{display:block;position:relative;text-align:center}.hunt .titan{display:block;width:min(300px,100%);margin:auto;overflow:visible}.hunt .dmg{top:30%}.ouch{margin:0;color:#ff8a8a;font-weight:700}
+.titan .body{fill:#2b2540;stroke:var(--tc);stroke-width:3}.tp{fill:var(--tc);stroke:#0b0814;stroke-width:3;transform-origin:center;transform-box:fill-box}.tp .core{fill:#ff4d6a;stroke:#ffd977}.tp .eye{stroke:#1a0b10;stroke-width:5}.tp.gone{filter:grayscale(1) brightness(.45);stroke-dasharray:7 6}.tp.hit{animation:shake .5s,thit .6s}@keyframes thit{30%{filter:brightness(2.4)}}
+.intent{margin:8px 0;padding:8px;text-align:center;border:2px solid #ef4444;border-radius:12px;background:#3a1020}.intent b{color:#ff8a8a}.intent small{display:block;color:var(--mut)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.part{display:flex;flex-direction:column;justify-content:flex-start;padding:8px 5px;font:12px system-ui;color:var(--ink);background:#1d1630;border:2px solid var(--line);border-radius:12px;cursor:pointer}.part:disabled{cursor:default}.part b{font-size:15px}.part em{font-style:normal;color:var(--acc)}.part small{color:var(--mut)}.part strong{margin-top:6px;color:#86efac}.part.aim{border-color:#e9b949;box-shadow:0 0 12px #e9b94988}
+.hand .cb.sel{outline:3px solid #e9b949;transform:translateY(-6px);border-radius:14px}
+.grid.hand{display:flex;align-items:stretch;overflow-x:auto;gap:8px;padding:10px 4px;scroll-snap-type:x proximity}.hand .cb{flex:0 0 136px;scroll-snap-align:start}.hunt .titan{width:min(220px,100%)}
 </style>
 </head>
 <body>
@@ -319,7 +348,7 @@ const ST=["Strength","Charisma","Wisdom"],IC=["✊","♥","?"],DIE=["⚀","⚁",
 const HB=14,HF=3,HM=8,HX=12,HT=.45,LM=40,LF=40; // enemy HP: base + per floor, + boss / final boss bonus, x (1 + HT per tower, endless keeps growing). LM / LF = round limits for bosses / final boss // enemy HP: base + per floor, + boss / final boss bonus, x (1 + HT per tower cleared)
 const SP=["enrage","curse","leech","plated","thorn","regen","crit","venom"],SPD={regen:["Regeneration","Heals 2% of its max HP after every turn."],crit:["Critical Strike","Every 4th turn, its hits deal double damage."],venom:["Venom","Deals 2 extra damage whenever it wins a turn."],enrage:["Enrage","Deals double damage while below 50% HP."],curse:["Curse","Your cards lose 2 from every stat."],leech:["Leech","Heals 4 HP whenever it wins a turn."],plated:["Plated","Takes 3 less damage from every hit (never below 1)."],thorn:["Spiked Hide","You take 3 damage whenever you win a turn (it can't kill you)."]}; // final boss specialties, from tower 2 on
 const eu0=e=>e.uc?'<p class="m">🧩 Enemy Utility: '+e.uc[1]+" <b>"+e.uc[0]+"</b> ×"+e.un+" (+"+e.uc[5]["cat"+e.cat]*e.un+" to every stat of its cards)</p>":"";
-const eu=e=>eu0(e)+(e.xu&&e.xu.length?'<p class="m">🧰 Enemy gear: '+e.xu.map(i=>CARDS[i][1]+" "+CARDS[i][0]).join(", ")+"</p>":"");
+const eu=e=>eu0(e)+(e.xu&&e.xu.length?'<p class="m">🧰 Enemy gear: '+[...new Set(e.xu)].map(i=>{const n=e.xu.filter(x=>x==i).length;return CARDS[i][1]+" "+CARDS[i][0]+(n>1?" ×"+n:"");}).join(", ")+(e.xu.some(i=>CARDS[i][5].dmg)?" (<b>+"+e.xu.reduce((a,i)=>a+(CARDS[i][5].dmg||0),0)+" damage</b> per hit)":"")+"</p>":"");
 const spt=e=>eu(e)+(e.sp&&e.sp.length?'<p class="m">'+e.sp.map(k=>"⚠️ <b>"+SPD[k][0]+":</b> "+SPD[k][1]).join("<br>")+"</p>":"");
 const CF=[0,1,2,5,6]; // categories that enemies can belong to (each fight node on the map gets one)
 const ENC={0:[["Goblin","👺"],["Bandit","🥷"],["Troll King","👹"],["Golem","🗿"],["Dark Knight","🛡️"]],1:[["Bat","🦇"],["Spider","🕷️"],["Wolf Pack","🐺"],["Cave Bear","🐻"],["Hydra","🐍"]],2:[["Slime","🟢"],["Imp","😈"],["Rogue Mage","🧙"],["Gargoyle","🗿"],["Warlock","🔮"]],5:[["Skeleton","💀"],["Ghoul","🧟"],["Wraith","👻"],["Vampire Bat","🦇"],["Death Knight","⚰️"]],6:[["Fire Sprite","🔥"],["Frost Imp","❄️"],["Storm Wisp","⚡"],["Stone Giant","🪨"],["Magma Beast","🌋"]]};
@@ -343,7 +372,7 @@ function say(t){g.log.unshift(t);g.log=g.log.slice(0,3);}
 // ---- save data: collection and best run (browser storage, wrapped in try/catch)
 const SUF=n=>n>1?"-s"+n:"",SLOT=(()=>{try{const n=+localStorage.getItem("tod-slot");return n==2||n==3?n:1;}catch(x){return 1;}})(),SKEY="tod-save-v2"+SUF(SLOT); // slot 1 keeps the original keys
 const STORE_OK=(()=>{try{localStorage.setItem("tod-t","1");localStorage.removeItem("tod-t");return true;}catch(x){return false;}})();
-const SV={c:[],e:[],b:{},ab:{},gems:100,pas:{},eq:[],cmp:{},ceq:"",end:0,slots:3,ceq2:"",q:{fb:{}},wd:{u:{},eq:{av:"squire",cb:"classic",mt:"dusk",ds:"classic",ti:"rookie"}}};
+const SV={c:[],e:[],b:{},ab:{},gems:100,pas:{},eq:[],cmp:{},ceq:"",end:0,slots:3,ceq2:"",sh:0,rel:{},req:"",dcs:[],th:{d:"",n:0,hp:[null,null,null],k:[0,0,0],best:[0,0,0],cur:[0,0,0]},q:{fb:{}},wd:{u:{},eq:{av:"squire",cb:"classic",mt:"dusk",ds:"classic",ti:"rookie"}}};
 try{if(typeof localStorage!="undefined"){const j=JSON.parse(localStorage.getItem(SKEY)||"null");if(j)Object.assign(SV,j);}}catch(x){}
 const sav=()=>{try{if(typeof localStorage!="undefined")localStorage.setItem(SKEY,JSON.stringify(SV));}catch(x){}};
 // ---- unfinished-run save: written whenever the map or win screen shows; on the next visit the player must continue or leave before anything else unlocks
@@ -370,7 +399,7 @@ function leaveHtml(){if(g.lv)return '<div class="card"><b>🚪 Leave this tower?
 function leaveRun(){g.left=1;g.lv=0;dead();R();}
 const gotC=n=>{if(!SV.c.includes(n)){SV.c.push(n);sav();}},gotE=n=>{if(!SV.e.includes(n)){SV.e.push(n);sav();}};
 const noteBest=()=>{const sc=(g.tw-1)*10+g.fl+1;if(sc>(SV.b.sc||0)){SV.b={sc,tw:g.tw,fl:g.fl+1,en:g.endless};sav();}};
-const UI={tab:"b",ct:"c",gp:"cat"};
+const UI={page:"m",tab:"b",ct:"c",gp:"cat"};
 const UP=.15; // chance that a drawn card slot is a Utility card
 const OAE=[30,25,22,16,7],OBE=[0,8,27,40,25]; // once you reach endless, reward odds drift towards these over 3 endless towers
 const rw=(t,te)=>{if(!g.endless)return t;const k=Math.min(1,(g.tw-3)/3);return t.map((v,i)=>v+(te[i]-v)*k);};
@@ -392,7 +421,7 @@ function mkMap(){const m=[];
    [k-1,k+1].forEach(o=>{if(Math.random()<.3&&b[o]&&!n.to.includes(b[o]))n.to.push(b[o]);});});
   b.forEach(c=>{if(!a.some(n=>n.to.includes(c))){let s=a[0];a.forEach(n=>{if(Math.abs(n.x-c.x)<Math.abs(s.x-c.x))s=n;});s.to.push(c);}});}
  return m;}
-function begin(){g={deck:[],hp:100,mx:100,tw:1,endless:false,fl:0,gold:20,log:[],phase:"draft",opts:draw(0,3,OA),inv:false,sh:{},map:mkMap(),pos:null,path:[]};g.eq=SV.eq.filter(n=>PM[n]&&SV.pas[n]).slice(0,SV.slots);g.mx+=pv("maxhp");g.hp=g.mx;g.gold+=pv("startgold");g.rev=g.eq.filter(n=>PM[n][3].revive).map(n=>PM[n][3].revive);g.nodes=0;g.bosses=0;g.pets=[SV.ceq,SV.ceq2].filter(n=>n&&SV.cmp[n]);g.ux={};g.am="";R();}
+function begin(){g={deck:[],hp:100,mx:100,tw:1,endless:false,fl:0,gold:20,log:[],phase:"draft",opts:draw(0,3,OA),inv:false,sh:{},map:mkMap(),pos:null,path:[]};g.eq=SV.eq.filter(n=>PM[n]&&SV.pas[n]).slice(0,SV.slots);g.mx+=pv("maxhp");g.hp=g.mx;g.gold+=pv("startgold");g.rev=g.eq.filter(n=>PM[n][3].revive).map(n=>PM[n][3].revive);g.nodes=0;g.bosses=0;g.pets=[SV.ceq,SV.ceq2].filter(n=>n&&SV.cmp[n]);g.ux={};g.rl=SV.rel[SV.req]?{id:SV.req,lv:SV.rel[SV.req]}:null;g.ru=0;g.am="";R();}
 function again(){g=null;clearRun();R();}
 function toMap(){g.phase="map";g.sc=1;saveRun();R();}
 function eDeck(cat,f,boss,fb,tb){const x=f*.17+tb*.25+(boss?.25+tb*.25:0)+(fb?.3:0),bag={},d=[],cap=boss?4:3,pc=Math.min(1,tb/(fb?6:boss?7:10)); // pc = chance a card is at the top rarity for that enemy kind (Epic normal, Legendary boss), reaching 100% in later towers
@@ -405,8 +434,9 @@ function enemy(boss){const f=g.fl,tb=g.tw-1,fb=g.node.t=="f",hp=Math.max(1,Math.
  delete g.sh.e;g.out=0;g.rd=0;g.bu=0;g.fu=0;g.st=0;g.ls=g.note=null;g.lim=boss?Math.round((fb?LF:LM)*(1+HT*tb)):0;
  const dk=eDeck(cat,f,boss,fb,tb);const nu=fb&&g.endless?Math.min(7,g.tw-3):0;let hv=0; // only ENDLESS final bosses carry Unique cards: 1 in the first endless tower, one more per tower (max 7)
  while(hv<nu&&dk.slice(0,7).some(c=>CARDS[c][2]!=6)){const j=rnd(0,6);if(CARDS[dk[j]][2]!=6){dk[j]=uqOf(cat)[rnd(0,3)];hv++;}}
- const sp=fb&&g.tw>=2?[0,1,2].slice(0,g.tw>=8?3:g.tw>=6?2:1).map(k=>SP[((g.tw-2)*3+k*3)%SP.length]):[];
- g.e={n:TP[Math.min(tb,2)]+nm[0],em:nm[1],cat,tb,un:g.tw-1,xu:(g.xu||[]).slice(),uc:g.tw>=2?CARDS.find(c=>c[4]==4&&c[5]["cat"+cat]>0):null,hp,mx:hp,boss,sp,key:nm[0],deck:dk};if(sp.length)say("⚠️ "+sp.map(k=>SPD[k][0]+": "+SPD[k][1]).join(" "));}
+ const sp=boss&&!fb&&g.endless&&g.tw-3>=5?[SP[rnd(0,SP.length-1)]]:fb&&g.tw>=2?[0,1,2].slice(0,g.tw>=8?3:g.tw>=6?2:1).map(k=>SP[((g.tw-2)*3+k*3)%SP.length]):[];
+ const en=g.endless&&!g.mode?g.tw-3:0,gear=(g.xu||[]).concat(...FORGE.map(i=>Array(en).fill(i))); // one of each per endless tower so far
+ g.e={n:TP[Math.min(tb,2)]+nm[0],em:nm[1],cat,tb,un:g.tw-1,xu:gear,uc:g.tw>=2?CARDS.find(c=>c[4]==4&&c[5]["cat"+cat]>0):null,hp,mx:hp,boss,sp,key:nm[0],deck:dk};if(sp.length)say("⚠️ "+sp.map(k=>SPD[k][0]+": "+SPD[k][1]).join(" "));}
 function go(id){const n=g.map.flat().find(x=>x.id==id);if(g.phase!="map"||!n||!(g.pos?g.pos.to:g.map[0]).includes(n))return;
  g.pos=n;g.path.push(n);g.fl=n.L;g.node=n;noteBest();g.nodes=(g.nodes||0)+1;const t=n.t;
  if(t=="n"||t=="b"||t=="f"){enemy(t!="n");g.phase="roll";roll();return;}
@@ -453,8 +483,9 @@ function upAnim(){const m=g&&g.upd,el=document.getElementById("upc");if(!m||!el|
  const r=el.getBoundingClientRect();el.classList.add("upg");burst(r.left+r.width/2,r.top+r.height/2,UPC,30,260,-40,10,24);
  let n=0;const N=26,iv=setInterval(()=>{if(g!==gg||g.phase!="upgd"){clearInterval(iv);return;}n++;const e=1-Math.pow(1-n/N,3);el.innerHTML=upCard(m,af.map((v,k)=>Math.round(bf[k]+(v-bf[k])*e)));if(n>=N)clearInterval(iv);},45);} // stats count up from the old values to the new ones
 const EKEYS=["dmg","armor","block","first","steal","thorns","all","revive"],EPOOL=()=>CARDS.map((c,i)=>i).filter(i=>isU(i)&&Object.keys(CARDS[i][5]).some(k=>EKEYS.includes(k))&&!Object.keys(CARDS[i][5]).some(k=>/^(cat|vs)/.test(k)||["cheap","gold","luck","heal"].includes(k))),eut=k=>((g.e&&g.e.xu)||[]).reduce((a,i)=>a+(CARDS[i][5][k]||0),0);
-function newTower(){if(g.endless){g.xu=g.xu||[];const P=EPOOL().filter(i=>!g.xu.includes(i)),q=P.length?P:EPOOL();g.xu.push(q[rnd(0,q.length-1)]);} // each endless tower: enemies keep their gear and gain 1 more random Utility card
- g.map=mkMap();g.pos=null;g.path=[];g.fl=0;g.hp=g.mx;g.pets.forEach(n=>{if(CM[n][2]==6)delete g.ux[n];});say("🏰 "+(g.endless?"Endless tower "+(g.tw-3):"Tower "+g.tw)+" begins! You are fully healed.");toMap();}
+const FORGE=["Sharpening Stone","War Drums"].map(n=>CARDS.findIndex(c=>c[0]==n));
+function newTower(){if(g.endless){g.xu=g.xu||[];const A=EPOOL().filter(i=>!FORGE.includes(i)),P=A.filter(i=>!g.xu.includes(i)),q=P.length?P:A;g.xu.push(q[rnd(0,q.length-1)]);} // each endless tower: enemies keep their gear and gain 1 more random Utility card
+ g.map=mkMap();g.pos=null;g.path=[];g.fl=0;g.hp=g.mx;g.pets.forEach(n=>{if(CM[n][2]==6)delete g.ux[n];});if(g.endless)say("⚒️ Enemies forged 1 more Sharpening Stone and War Drums.");say("🏰 "+(g.endless?"Endless tower "+(g.tw-3):"Tower "+g.tw)+" begins! You are fully healed.");toMap();}
 function finishTower(){SV.q.tc=(SV.q.tc||0)+1;if(!g.endless&&g.tw>=3)SV.q.win=(SV.q.win||0)+1;if(g.e&&g.e.key){SV.q.fb=SV.q.fb||{};SV.q.fb[g.e.key]=1;}if(g.gold>=500)SV.q.rich=1;const gm=60+30*(g.tw-1);g.gem=(g.gem||0)+gm;SV.gems+=gm;sav();say("💎 +"+gm+" gems for clearing the tower!");if(!g.endless&&g.tw>=3){g.phase="win";saveRun();R();}else{g.tw++;newTower();}}
 function goEndless(){SV.end=1;sav();g.endless=true;g.tw++;newTower();}
 function rest(a){if(g.phase!="rest")return;
@@ -475,10 +506,10 @@ function destroy(j,el){if(g.phase!="shop"||g.busy||g.gold<dp()||!g.deck[j])retur
  if(el&&!calm()){g.busy=1;const r=el.getBoundingClientRect(),gg=g,m=g.deck[j];el.classList.add("burn");burst(r.left+r.width/2,r.top+r.height/2,FIRE,24,220,-90,10,24);setTimeout(()=>{if(g===gg){g.busy=0;const k=g.deck.indexOf(m);if(g.phase=="shop"&&k>=0&&g.gold>=dp())destroy2(k);}},650);return;}
  destroy2(j);}
 function destroy2(j){const m=g.deck.splice(j,1)[0];g.gold-=dp();say("🔥 Destroyed "+CARDS[m.i][0]+" for "+dp()+" 🪙.");g.dn=(g.dn||0)+1;R();}
-function roll(){if(g.phase!="roll")return;g.phase="rolling";R();const gg=g;let n=0; // the dice spins for about 1.5 seconds, slowing down, and the result stays on screen for 2.2 seconds
+function roll(){if(g.phase!="roll")return;g.ru=0;g.phase="rolling";R();const gg=g;let n=0; // the dice spins for about 1.5 seconds, slowing down, and the result stays on screen for 2.2 seconds
  const step=()=>{if(g!==gg||g.phase!="rolling")return;const el=document.getElementById("die");
   if(++n<=14){if(el){el.textContent=DIE[rnd(0,5)];el.classList.add("spin");sparks(5,95);}setTimeout(step,55+n*6);return;}
-  const r=rnd(1,6);g.die=r;if(r==6){SV.q.six=(SV.q.six||0)+1;sav();}g.att=r>3?"you":"bot";g.phase="rolled";say("🎲 Rolled a "+r+": "+(r>3?"you pick the first attribute!":"bot picks first!"));R();sparks(32,160);
+  const r=rnd(1,6);g.die=r;if(r==6){SV.q.six=(SV.q.six||0)+1;sav();}g.att=r>3&&!g.curse?"you":"bot";g.phase="rolled";say("🎲 Rolled a "+r+": "+(g.att=="you"?"you pick the first attribute!":"bot picks first!"));R();sparks(32,160);
   setTimeout(()=>{if(g===gg&&g.phase=="rolled")turn();},2200);};
  setTimeout(step,100);}
 function turn(){if(g.curse)g.att="bot";g.peek=g.wy=0;if(g.e.slow>0)g.e.slow--;g.deck=g.deck.filter(c=>c.loan!==0||!g.e.deck.push(c.i));if(!g.deck.some(m=>!isU(m.i))){g.deck.push({i:WK[0],u:0});say("🥄 You have no cards, so a Rusty Spoon appears!");}{const bc=g.deck.filter(m=>!isU(m.i));g.my=bc[rnd(0,bc.length-1)];}g.ec=g.e.deck[rnd(0,g.e.deck.length-1)];g.k=null;g.out=0;g.res=null;g.bseen=0;
@@ -492,25 +523,40 @@ function botPick(){if(!g||g.phase!="botpick")return;resolve(g.k);R();}
 function resolve(k){let m=bsv(g.my)[k],lh=0;const t=ev(g.ec)[k],e=g.e,sp=e.sp||[],ps=g.st||0;g.deck.forEach(c=>{if(c.loan)c.loan--;});if(g.am=="ten"||g.am=="five"){const bn=g.am=="ten"?80:10;m+=bn;g.am="";g.wy=bn;}const dr=m<t&&g.am=="draw";if(dr)g.am="";g.k=k;g.rd=(g.rd||0)+1;let r,dd=0;if(m<t&&!dr)g.st=0; // only a loss resets the streak, a draw does not
  if(m>t){g.st=(g.st||0)+1;const sb=ut("streak")*(g.st-1);dd=m-t+ut("dmg")+sb+ut("vs"+e.cat);let x=sb?" 🔥 Streak x"+g.st+" (+"+sb+").":"";
   if(ut("first")&&!g.fu){g.fu=1;dd*=1+ut("first");x+=" Ambush: double damage!";}
+  if(rl("heart")&&!g.ru&&g.hp<g.mx*.25){g.ru=1;dd=Math.round(dd*HEART[g.rl.lv-1]);x+=" 🐉 Dragon Heart: ×"+HEART[g.rl.lv-1]+"!";}
   if(g.am=="fang"){dd+=15;g.am="";x+=" Wolf Pup: +15!";}
   if(sp.includes("plated")){dd=Math.max(1,dd-3);x+=" Its plating soaks 3.";}
   if(g.am=="ox"){dd+=40;g.am="";x+=" Thunder Ox: +40!";}if(g.am=="double"){dd*=3;g.am="";x+=" Ember Whelp: triple damage!";}
   if(eut("block")>(e.bk||0)){e.bk=(e.bk||0)+1;dd=0;x+=" 🔰 It blocks your hit!";}else if(eut("armor"))dd=Math.max(1,dd-eut("armor"));
-  e.hp=Math.max(0,e.hp-dd);if(!e.rv&&e.hp==0&&eut("revive")){e.rv=1;e.hp=Math.round(e.mx*eut("revive"));x+=" 😇 It revives!";}const sl=Math.min(ut("steal"),g.mx-g.hp);g.hp+=sl;
+  e.hp=Math.max(0,e.hp-dd);const sl=Math.min(ut("steal"),g.mx-g.hp);g.hp+=sl;
   if(sp.includes("thorn")){g.hp=Math.max(1,g.hp-3);x+=" Spiked hide: you take 3.";}
   if(eut("thorns")){g.hp=Math.max(1,g.hp-eut("thorns"));x+=" Its thorns hit you for "+eut("thorns")+".";}
   r="💥 "+ST[k]+" "+m+" vs "+t+": "+e.n+" takes "+dd+" damage."+x+(sl?" You heal "+sl+" HP.":"");}
- else if(m<t&&!dr){const ar=ut("armor"),th=ut("thorns"),en=sp.includes("enrage")&&e.hp<e.mx*.5;let bd=(t-m)*(en?2:1)+eut("dmg")+(sp.includes("venom")?2:0);if(eut("first")&&!e.fu){e.fu=1;bd*=2;}if(sp.includes("crit")&&g.rd%4==0)bd*=2;dd=ar?Math.max(1,bd-ar):bd;
+ else if(m<t&&!dr){const ar=ut("armor"),th=ut("thorns"),en=sp.includes("enrage")&&e.hp<e.mx*.5;let bd=(t-m)*(en?2:1)+eut("dmg")+(sp.includes("venom")?2:0);if(eut("first")&&!e.fu){e.fu=1;bd*=1+eut("first");}if(sp.includes("crit")&&g.rd%4==0)bd*=2;dd=ar?Math.max(1,bd-ar):bd;
   if((g.bu||0)<ut("block")){g.bu=(g.bu||0)+1;dd=0;r="🔰 "+ST[k]+" "+m+" vs "+t+": blocked! You take no damage.";}
   else{if(g.am=="shell"||g.am=="boar"){dd=Math.max(1,dd-(g.am=="boar"?25:10));g.am="";}const h0=g.hp,ab=Math.min(g.ov||0,dd);g.ov=(g.ov||0)-ab;g.hp=Math.max(0,g.hp-(dd-ab));if(th)e.hp=Math.max(0,e.hp-th);let y=en?" Enraged: double damage!":"";if(sp.includes("leech")&&e.hp>0){lh=Math.min(4,e.mx-e.hp);e.hp+=lh;y+=" It heals "+lh+".";}if(eut("steal")&&e.hp>0){const h2=Math.min(eut("steal"),e.mx-e.hp);e.hp+=h2;lh+=h2;}g.ls={d:h0-g.hp,o:ab,h:lh,st:ps};r="🩸 "+ST[k]+" "+m+" vs "+t+": you take "+dd+" damage."+(ab?" 🛡️ Your shield absorbs "+ab+".":"")+y+(th?" Thorns hit back for "+th+".":"");}}
  else r=dr?"🐈‍⬛ Night Cat turns the loss into a draw.":"🤝 "+ST[k]+" "+m+" vs "+t+": tie, no damage.";
- if(g.bleed){g.hp=Math.max(0,g.hp-3);r+=" 🩸 You bleed 3.";}if(sp.includes("regen")&&e.hp>0){e.hp=Math.min(e.mx,e.hp+Math.ceil(e.mx*.02));r+=" It regenerates.";}say(r);g.res={w:m>t?"you":m<t&&!dr?"bot":"tie",d:dd};g.phase="reveal";const gg=g;
+ if(m==t&&rl("fist")){const fd=FIST[g.rl.lv-1];e.hp=Math.max(0,e.hp-fd);dd=fd;r="🤜 "+ST[k]+" "+m+" vs "+t+": Colossus Fist hits for "+fd+"!";}
+ if(g.bleed){g.hp=Math.max(0,g.hp-3);r+=" 🩸 You bleed 3.";}if(sp.includes("regen")&&e.hp>0){e.hp=Math.min(e.mx,e.hp+Math.ceil(e.mx*.02));r+=" It regenerates.";}say(r);g.res={w:m>t||(m==t&&dd)?"you":m<t&&!dr?"bot":"tie",d:dd};g.phase="reveal";const gg=g;
  setTimeout(()=>{if(g!==gg||g.phase!="reveal")return;g.out=1;R();setTimeout(()=>{if(g===gg&&g.phase=="reveal")next();},350);},2300);}
-function next(){if(g.phase!="reveal")return;
- if(g.e.hp<=0&&!g.e.rv&&eut("revive")){g.e.rv=1;g.e.hp=Math.round(g.e.mx*eut("revive"));say("😇 "+g.e.n+" revives with "+g.e.hp+" HP!");}
- if(cr("phoenix")&&(g.hp==0||(g.lim&&g.rd>=g.lim&&g.e.hp>0)))phoenix();
- if(g.hp==0){const ri=g.deck.findIndex(m=>fxo(m).revive);if(ri>=0){const m=g.deck.splice(ri,1)[0],h=Math.max(1,Math.round(g.mx*fxo(m).revive));g.hp=h;say("✨ "+CARDS[m.i][0]+" revived you with "+h+" HP!");}}
- if(g.hp==0&&g.rev&&g.rev.length){const h=Math.max(1,Math.round(g.mx*g.rev.shift()));g.hp=h;say("🔥 Your passive revived you with "+h+" HP!");}
+function next(){if(g.phase!="reveal"||g.ang)return;const q=[]; // q = revivals to animate before the fight carries on
+ const foeRv=()=>{const e=g.e;if(e.hp<=0&&!e.rv&&eut("revive")){e.rv=1;e.hp=Math.round(e.mx*Math.min(1,eut("revive")));say("😇 "+e.n+" revives with "+e.hp+" HP!");q.push({foe:1,who:e.n,src:"Guardian Angel",hp:e.hp});}};
+ foeRv();
+ if(cr("phoenix")&&(g.hp==0||(g.lim&&g.rd>=g.lim&&g.e.hp>0))){phoenix();q.push({who:"You",src:"Sun Phoenix",hp:g.hp,fire:1});foeRv();}
+ if(g.hp==0){const ri=g.deck.findIndex(m=>fxo(m).revive);if(ri>=0){const m=g.deck.splice(ri,1)[0],h=Math.max(1,Math.round(g.mx*fxo(m).revive));g.hp=h;say("✨ "+CARDS[m.i][0]+" revived you with "+h+" HP!");q.push({who:"You",src:CARDS[m.i][0],hp:h});}}
+ if(g.hp==0&&g.rev&&g.rev.length){const h=Math.max(1,Math.round(g.mx*g.rev.shift()));g.hp=h;say("🔥 Your passive revived you with "+h+" HP!");q.push({who:"You",src:"Passive revival",hp:h});}
+ if(q.length){g.ang=1;const gg=g;angelFx(q,()=>{if(g===gg){g.ang=0;after();}});return;}
+ after();}
+// ---- angel revival: the angel descends, the health ring refills (R), then the fight carries on
+const ANGEL='<svg viewBox="0 0 200 180" aria-hidden="true"><g class="wl"><path d="M92 82C70 40 34 24 4 30c10 8 12 14 12 20-6 0-9 1-12 3 14 5 18 12 20 18-7 0-10 2-13 5 16 4 23 9 27 16-5 2-8 4-9 7 24 8 46 5 63-5z"/></g><g class="wr"><path d="M108 82c22-42 58-58 88-52-10 8-12 14-12 20 6 0 9 1 12 3-14 5-18 12-20 18 7 0 10 2 13 5-16 4-23 9-27 16 5 2 8 4 9 7-24 8-46 5-63-5z"/></g><path class="robe" d="M100 70c-13 0-18 12-21 30L62 164q38 16 76 0L121 100c-3-18-8-30-21-30z"/><path class="trim" d="M86 92q14 14 28 0M100 108v58" fill="none"/><circle class="head" cx="100" cy="54" r="17"/><path class="eyes" d="M91 54q3 3 6 0M103 54q3 3 6 0" fill="none"/><ellipse class="halo" cx="100" cy="24" rx="23" ry="7" fill="none"/></svg>';
+function angelFx(q,done){const a=q.shift();if(!a){done();return;}const gg=g,still=calm(),d=document.createElement("div");
+ d.className="rvx"+(a.foe?" foe":a.fire?" fire":"")+(still?" still":"");d.setAttribute("role","status");
+ d.innerHTML='<i class="beam"></i>'+(still?"":Array.from({length:18},()=>'<i class="fth" style="left:'+rnd(4,94)+'%;--t:'+rnd(16,30)/10+'s;--d:'+rnd(0,9)/10+'s;--x:'+rnd(-60,60)+'px"></i>').join(""))
+  +'<div class="ang">'+ANGEL+'</div><div class="rvt"><b>'+(a.foe?esc(a.who)+" rises again!":"You rise again!")+'</b><span>'+a.src+', +'+a.hp+' HP</span></div>';
+ document.body.appendChild(d);
+ setTimeout(()=>{if(g===gg)R();},still?300:1400);
+ setTimeout(()=>{d.remove();if(g===gg)angelFx(q,done);},still?1400:2700);}
+function after(){
  if(g.hp==0&&cr("undo")&&g.ls){g.phase="fall";R();return;}
  if(g.mode&&(g.hp==0||g.e.hp==0||(g.lim&&g.rd>=g.lim))){modeEnd(g.hp>0&&g.e.hp==0);return;}
  if(g.hp==0)dead();
@@ -537,7 +583,7 @@ function arena(play){const e=g.e,p=g.phase,rv=p=="reveal",mi=play?g.my:null,c=mi
  sl=(x,cl)=>'<div class="slot'+cl+'">'+x+"</div>",
  mine=c?sl(fcard(c[0]+(mi.u?" +"+mi.u:""),c[1],c[2],bsv(mi).map((v,j)=>v+(g.wy&&rv&&j==g.k?g.wy:0)),g.k,p=="pick"?"pick":"","",c[4]),(rv&&g.out?" out":an)+(r?r.w=="bot"?" hurt":r.w=="you"?" won":"":"")):sl(fcard("","",0,[],null,"hide","Your card"),""),
  en=ec?sl(fcard(ec[0],ec[1],ec[2],ev(g.ec),g.k,"","",ec[4]),(g.out?" out":rv&&g.bseen?"":" flip")+(r?r.w=="you"?" hurt":r.w=="bot"?" won":"":"")):sl(fcard("","",0,[],null,"hide","Enemy card"),an);
- return '<div class="arena"><div class="side'+(r&&r.w=="bot"?" hurt":"")+'" style="grid-area:p">'+dm("bot")+ring("y",g.hp,g.mx,g.ov)+"<b><span class=\"bav\">"+avE()+"</span>You</b>"+cmpUI()+"</div>"
+ return '<div class="arena"><div class="side'+(r&&r.w=="bot"?" hurt":"")+'" style="grid-area:p">'+dm("bot")+ring("y",g.hp,g.mx,g.ov)+"<b><span class=\"bav\">"+avE()+"</span>You</b>"+cmpUI()+relicUI()+"</div>"
  +'<div style="grid-area:c">'+mine+'</div><div style="grid-area:e">'+en+"</div>"
  +'<div class="side'+(r&&r.w=="you"?" hurt":"")+'" style="grid-area:n">'+dm("you")+'<div class="pt">'+e.em+"</div><b>"+(e.boss?"👑 ":"")+e.n+'</b><div style="margin:-4px 0 6px;color:var(--sm);font-size:13px">'+CATS[e.cat][1]+" "+CATS[e.cat][0]+(e.sp&&e.sp.length?" · ⚠️ "+e.sp.map(k=>SPD[k][0]).join(", "):"")+"</div>"+ring("e",e.hp,e.mx)+"</div></div>";}
 document.addEventListener("click",e=>{const l=document.getElementById("lg");if(l&&l.classList.contains("on")&&!l.contains(e.target)&&!e.target.closest(".mi"))l.classList.remove("on");});const legend=()=>{const D={n:"Fight an enemy for gold and a card.",b:"Big battle: tougher enemy, more gold, better cards.",r:"Heal HP or upgrade a card.",s:"Buy cards or destroy cards with gold.",k:"Try your luck for a card or HP.",f:"Defeat it to clear the tower."};return '<button class="mi" aria-label="What the icons mean" onclick="document.getElementById(\'lg\').classList.toggle(\'on\')">ℹ️</button><div id="lg" class="lg" onclick="this.classList.remove(\'on\')"><b>Map icons</b>'+Object.keys(NT).map(k=>'<div class="lr"><span>'+NT[k][0]+'</span><div><b>'+NT[k][1]+'</b><br>'+D[k]+'</div></div>').join("")+'<small>Tap anywhere to close</small></div>';};function mapHtml(){const Y=n=>(LY-1-n.L)*76+40,av=g.pos?g.pos.to:g.map[0],fog=g.endless&&g.tw-3>=FOG,seen=g.seen||new Set(),vis=new Set();
@@ -628,6 +674,9 @@ function modal(){const m=UI.md;if(!m)return"";let t,b;const row=(ic,n,d,fn,col)=
  else if(m.clear){t="Clear slot "+SLOT+"?";b='<p>This erases its gems, unlocks and unfinished tower. You can’t undo it.</p><button class="go" onclick="clearSlot()">Clear slot '+SLOT+'</button><button class="b" onclick="shut()">Cancel</button>';}
  else if(m.unlock){t="Unlock all in slot "+SLOT+"?";b='<p>Unlocks every card, enemy, passive, pet and cosmetic, all 5 passive slots, and gives 💎 999,999. Only Clear save undoes it.</p><button class="go" onclick="unlockAll()">Unlock all</button><button class="b" onclick="shut()">Cancel</button>';}
  else if(m.saves){t="Save slots";b=savesHtml();}
+ else if(m.exp){t="📜 Save code";b=expHtml(m);}
+ else if(m.imp){t="📥 Load a save";b=impHtml(m);}
+ else if(m.relic){t="Choose a relic";b=relicPick();}
  else if(m.lock){t="Second pet slot";b="<p>🔒 Opens when you own a Mythic pet.</p>";}
  else if(m.buy!=null){if(m.buy>SV.slots){t="Still locked";b="<p>Unlock slot 4 first.</p>";}else{const c=SV.slots<4?1500:4000;t="Unlock slot "+(SV.slots+1)+"?";b="<p>You have 💎 "+num(SV.gems)+'.</p><button class="go" '+(SV.gems<c?"disabled ":"")+'onclick="UI.md=null;buySlot()">Unlock for 💎 '+num(c)+'</button><button class="b" onclick="shut()">Cancel</button>';}}
  else{const pet=m.pet!=null,i=pet?m.pet:m.pas,cur=pet?SV[i?"ceq2":"ceq"]:SV.eq[i],f=pet?"setPet":"setP",used=pet?[SV.ceq,SV.ceq2]:SV.eq,info=pet?CM:PM,col=n=>pet?ccol(CM[n][2]):pcol(PM[n][2]);
@@ -675,21 +724,122 @@ const NK="tod-slot-names",esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCode
 const names=()=>{try{return JSON.parse(localStorage.getItem(NK)||"{}");}catch(x){return {};}},slotName=n=>names()[n]||"Slot "+n;
 function renameSlot(n,v){const o=names();o[n]=v.trim().slice(0,20);try{localStorage.setItem(NK,JSON.stringify(o));}catch(x){}}
 function savesHtml(){return (STORE_OK?"":"<p><b>⚠️ Your browser is blocking storage, so progress won’t be saved.</b></p>")+[1,2,3].map(n=>{const d=slotData(n),P=slotParts(d||{}),pc=Math.floor(100*P.reduce((a,p)=>a+p[1],0)/P.reduce((a,p)=>a+p[2],0));
-  return '<div class="slotb'+(n==SLOT?" on":"")+'"><div class="srow"><input maxlength="20" aria-label="Name of slot '+n+'" value="'+esc(slotName(n))+'" onchange="renameSlot('+n+',this.value)">'+(n==SLOT?"<b>Playing</b>":'<button class="ib" onclick="useSlot('+n+')">Load</button>')+'</div><div class="bar"><u style="width:'+pc+'%"></u><span>'+pc+"% complete</span></div><small>"+(d?"💎 "+num(d.gems||0):"Empty")+"</small></div>";}).join("")+
- '<p class="m">Tap a name to rename it. Saves stay in this browser.</p><div class="dbs"><button class="ib" onclick="pop({unlock:1})">🔓 Unlock all</button><button class="ib" onclick="pop({clear:1})">🗑️ Clear save</button></div>';}
+  return '<div class="slotb'+(n==SLOT?" on":"")+'"><div class="srow"><input maxlength="20" aria-label="Name of slot '+n+'" value="'+esc(slotName(n))+'" onchange="renameSlot('+n+',this.value)">'+(n==SLOT?"<b>Playing</b>":'<button class="ib" onclick="useSlot('+n+')">Load</button>')+'</div><div class="bar"><u style="width:'+pc+'%"></u><span>'+pc+"% complete</span></div><small>"+(d?"💎 "+num(d.gems||0):"Empty")+"</small>"+(d?'<div class="sbtn"><button class="ib" onclick="showCode('+n+')">📜 Get save code</button></div>':"")+"</div>";}).join("")+
+ '<button class="go" onclick="pop({imp:1})">📥 Load a save code</button><p class="m">Tap a name to rename it. Use a save code to move a slot to another device or browser.</p><div class="dbs"><button class="ib" onclick="pop({unlock:1})">🔓 Unlock all</button><button class="ib" onclick="pop({clear:1})">🗑️ Clear save</button></div>';}
+// ---- save codes: "TOD1." + gzipped JSON (TOD0 = not compressed) + ".END", so a cut-off paste is caught
+const b64=u=>{let t="";for(let i=0;i<u.length;i++)t+=String.fromCharCode(u[i]);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
+const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T("gzip"))).arrayBuffer());
+async function makeCode(n){let run=null;try{run=localStorage.getItem("tod-run-v1"+SUF(n));}catch(x){}
+ const u=new TextEncoder().encode(JSON.stringify({v:1,name:slotName(n),save:slotData(n),run})),z=typeof CompressionStream!="undefined";
+ return (z?"TOD1.":"TOD0.")+b64(z?await pipe(u,CompressionStream):u)+".END";}
+async function readCode(t){const m=/^TOD([01])\.([A-Za-z0-9_-]+)\.END$/.exec(t.replace(/\s+/g,""));if(!m)throw"That is not a whole save code. Copy all of it, from TOD to END.";
+ if(m[1]=="1"&&typeof DecompressionStream=="undefined")throw"This browser is too old to open the code. Update it, then try again.";
+ let o;try{let u=unb64(m[2]);if(m[1]=="1")u=await pipe(u,DecompressionStream);o=JSON.parse(new TextDecoder().decode(u));}catch(x){throw"The code is damaged. Copy it again from the other device.";}
+ const d=o&&o.save,obj=x=>x&&typeof x=="object"&&!Array.isArray(x);
+ if(!o||o.v!==1||!obj(d)||!Array.isArray(d.c)||!Array.isArray(d.e)||!Number.isFinite(d.gems)||!obj(d.pas)||!obj(d.cmp))throw"This code does not hold a Tower of Doom save.";
+ return o;}
+function showCode(n){makeCode(n).then(code=>pop({exp:n,code})).catch(()=>pop({exp:n,code:"",err:"Could not make a code for this slot."}));}
+function copyCode(){const t=document.getElementById("code"),ok=()=>toast("📜","Code copied","Paste it on your other device"),old=()=>{t.select();try{if(document.execCommand("copy")){ok();return;}}catch(x){}toast("✋","Copy it by hand","The code is selected");};
+ if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(ok,old);else old();}
+function fileCode(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([UI.md.code],{type:"text/plain"}));a.download="tower-of-doom-slot-"+UI.md.exp+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function openFile(el){const f=el.files[0];if(f)f.text().then(checkCode);}
+function checkCode(t){readCode(t).then(o=>pop({imp:1,o})).catch(x=>pop({imp:1,text:t,err:typeof x=="string"?x:"Could not read that code."}));}
+function loadInto(n){const m=UI.md;if(!m||!m.o)return;if(slotData(n)&&m.sure!=n){m.sure=n;R();return;}const o=m.o;
+ try{localStorage.setItem("tod-save-v2"+SUF(n),JSON.stringify(o.save));
+  if(typeof o.run=="string")localStorage.setItem("tod-run-v1"+SUF(n),o.run);else localStorage.removeItem("tod-run-v1"+SUF(n));
+  renameSlot(n,String(o.name||""));localStorage.setItem("tod-slot",n);location.reload();}
+ catch(x){m.err="Your browser is blocking storage, so the save could not be loaded.";R();}}
+function expHtml(m){return m.err?"<p>"+m.err+"</p>":'<p class="m">This scroll holds everything in '+esc(slotName(m.exp))+', including an unfinished tower.</p><textarea id="code" class="code" readonly aria-label="Save code" onclick="this.select()">'+m.code+'</textarea><button class="go" onclick="copyCode()">📋 Copy code</button><button class="b" onclick="fileCode()">💾 Save as a file</button><button class="b" onclick="pop({saves:1})">← Back to slots</button>';}
+function impHtml(m){const err=m.err?'<p role="alert"><b>⚠️ '+m.err+"</b></p>":"";
+ if(!m.o)return '<p class="m">Paste your save code, or open a saved file.</p><textarea id="incode" class="code" aria-label="Paste save code" placeholder="TOD1.…">'+esc(m.text||"")+'</textarea>'+err+'<button class="go" onclick="checkCode(document.getElementById(\'incode\').value)">🔍 Read the scroll</button><label class="m">Or open a file: <input type="file" accept=".txt,text/plain" onchange="openFile(this)"></label><button class="b" onclick="pop({saves:1})">← Back to slots</button>';
+ const d=m.o.save,P=slotParts(d),pc=Math.floor(100*P.reduce((a,p)=>a+p[1],0)/P.reduce((a,p)=>a+p[2],0));
+ return '<div class="panel"><h2>'+esc(String(m.o.name||"Save"))+"</h2><p>💎 "+num(d.gems)+", "+pc+"% complete"+(m.o.run?", tower in progress":"")+"</p></div>"+err+'<p class="m">Choose a slot to load it into:</p>'+[1,2,3].map(n=>{const old=slotData(n);return '<button class="b" onclick="loadInto('+n+')">'+(m.sure==n?"⚠️ Tap again to replace ":"📥 ")+esc(slotName(n))+" <small>("+(old?"💎 "+num(old.gems||0):"empty")+")</small></button>";}).join("")+'<button class="b" onclick="pop({imp:1})">← Use a different code</button>';}
+// ---- relics (forged with Titan Shards, one equipped)
+const FIST=[5,8,12],HEART=[2,2.5,3],RCOST=[100,100,150];
+const RELS=[{id:"fist",ic:"🤜",n:"Colossus Fist",d:l=>"On an exact tie, deal "+FIST[l-1]+" damage."},{id:"fang",ic:"🦷",n:"Hydra Fang",d:l=>"Swap your drawn card "+(l==1?"once":l+" times")+" per battle."},{id:"heart",ic:"❤️‍🔥",n:"Dragon Heart",d:l=>"Below 25% HP, your next winning hit is ×"+HEART[l-1]+", once per battle."}];
+const rl=id=>g&&g.rl&&g.rl.id==id,RM=id=>RELS.find(r=>r.id==id);
+function forge(i){const r=RELS[i],lv=SV.rel[r.id]||0;if(lv>=3||!SV.th.k[i]||SV.sh<RCOST[lv])return;SV.sh-=RCOST[lv];SV.rel[r.id]=lv+1;if(!SV.req)SV.req=r.id;sav();toast("⚒️",r.n+" level "+(lv+1),r.d(lv+1));burst(innerWidth/2,innerHeight/2,FIRE,36,260,120,10,24);R();}
+function wear(id){SV.req=SV.req==id?"":id;sav();UI.md=null;R();}
+function relicSlot(){const r=SV.rel[SV.req]&&RM(SV.req);return '<button class="relic'+(r?" on":"")+'" onclick="pop({relic:1})"><i>'+(r?r.ic:"🏺")+"</i><span><b>"+(r?r.n+", level "+SV.rel[r.id]:"Relic slot")+"</b><small>"+(r?r.d(SV.rel[r.id]):"Forge relics in Titan Hunt")+"</small></span></button>";}
+function relicPick(){return RELS.filter(r=>SV.rel[r.id]).map(r=>'<button class="row" style="--rc:'+(SV.req==r.id?"#e9b949":"#4a3d6b")+'" onclick="wear(\''+r.id+'\')"><i>'+r.ic+"</i><span><b>"+r.n+", level "+SV.rel[r.id]+"</b><small>"+r.d(SV.rel[r.id])+(SV.req==r.id?" Tap to remove.":"")+"</small></span></button>").join("")||'<p class="m">No relics yet. Kill a Titan, then forge its relic with shards.</p>';}
+function relicUI(){const r=g.rl&&RM(g.rl.id);if(!r)return"";const can=r.id=="fang"&&g.phase=="pick"&&g.ru<g.rl.lv&&g.deck.filter(m=>!isU(m.i)).length>1;
+ return '<div class="cpn" style="--rc:#e9b949"><div class="ce">'+r.ic+"</div><b>"+r.n+"</b><small>"+r.d(g.rl.lv)+"</small>"+(r.id=="fang"?'<button class="ib" '+(can?"":"disabled ")+'onclick="swapCard()">Swap card ('+Math.max(0,g.rl.lv-g.ru)+")</button>":"")+"</div>";}
+function swapCard(){if(!g||g.phase!="pick"||g.note||!rl("fang")||g.ru>=g.rl.lv)return;const L=g.deck.filter(m=>!isU(m.i)&&m!==g.my);if(!L.length)return;g.ru++;g.my=L[rnd(0,L.length-1)];toast("🦷","Hydra Fang","A new card is in your hand");R();}
+
+// ---- Titan Hunt: see every card, play each one once, pick which body part to strike. Damage to a Titan stays until it dies
+const HUNTS=3,HCARDS=10,PSH=20,KSH=60,PN=["Head","Arms","Heart"];
+const TITANS=[{n:"Stone Colossus",c:"#9ca3af",hp:80,atk:11,weak:[2,0,1],pw:[["curse","Glare","Your cards lose 2 from every stat."],["heavy","Heavy fists","Its attacks are 3 stronger."],["skin","Stone skin","Every hit on it does 3 less."]]},
+ {n:"Storm Hydra",c:"#2dd4bf",hp:95,atk:12,weak:[0,1,2],pw:[["hide","Storm sight","You can’t see how hard the next attack is."],["heavy","Lashing coils","Its attacks are 3 stronger."],["regen","Regrowth","Unbroken parts heal 3 each turn."]]},
+ {n:"Ember Dragon",c:"#f97316",hp:110,atk:13,weak:[1,2,0],pw:[["breath","Fire breath","Every 3rd attack is 8 stronger."],["burn","Burning wings","You lose 3 HP each turn."],["molten","Molten blood","You take 3 damage whenever you strike."]]}];
+const huntsLeft=()=>SV.th.d==today()?Math.max(0,HUNTS-SV.th.n):HUNTS;
+const partHp=i=>SV.th.hp[i]||[0,1,2].map(()=>TITANS[i].hp);
+const alive=k=>g.th[g.ti==null?0:g.ti][k]>0;
+const power=key=>TITANS[g.ti].pw.some((w,k)=>w[0]==key&&g.php[k]>0);
+function intent(){const T=TITANS[g.ti];g.turn++;g.int={k:rnd(0,2),v:T.atk+rnd(-3,3)+(power("heavy")?3:0)+(power("breath")&&g.turn%3==0?8:0)};}
+function startHunt(i){if(g||huntsLeft()<=0)return;if(SV.th.d!=today()){SV.th.d=today();SV.th.n=0;}SV.th.n++;SV.th.cur[i]++;SV.th.hp[i]=partHp(i);sav();begin();
+ g.mode="titan";g.ti=i;g.php=SV.th.hp[i].slice();g.turn=0;g.got=0;g.sel=null;g.fu=g.st=g.bu=g.ru=0;g.log=[];
+ const U=[],ok=PUPOOL(null);for(let t=0;U.length<2&&t<200;t++){const c=draw(0,1,[20,30,30,15,5],1)[0];if(ok.includes(c)&&!U.includes(c))U.push(c);}
+ g.deck=draw(0,HCARDS,[10,25,35,22,8],0).concat(U).map(c=>({i:c,u:0}));intent();g.phase="hunt";R();scrollTo(0,0);}
+const hstat=m=>bsv(m).map(v=>Math.max(0,v-(power("curse")?2:0)));
+function calc(m,p){const s=hstat(m),T=TITANS[g.ti];let d=s[T.weak[p]]+ut("dmg")+ut("streak")*g.st;if(ut("first")&&!g.fu)d*=1+ut("first");
+ const heart=rl("heart")&&!g.ru&&g.hp<g.mx*.25;if(heart)d=Math.round(d*HEART[g.rl.lv-1]);if(power("skin"))d=Math.max(1,d-3);
+ const guard=s[g.int.k];let t=Math.max(0,g.int.v-guard);if(t&&ut("armor"))t=Math.max(1,t-ut("armor"));const block=t>0&&g.bu<ut("block");if(block)t=0;
+ return {d,t,guard,block,heart,tie:guard==g.int.v&&rl("fist")?FIST[g.rl.lv-1]:0};}
+function selCard(j){if(g.phase!="hunt"||g.busy||g.over||isU(g.deck[j].i))return;g.sel=g.sel===j?null:j;R();}
+function swapHunt(){if(g.phase!="hunt"||g.busy||g.sel==null||!rl("fang")||g.ru>=g.rl.lv)return;const c=draw(0,1,[10,25,35,22,8],0)[0];g.ru++;g.deck[g.sel]={i:c,u:0};toast("🦷","Hydra Fang","Swapped for "+CARDS[c][0]);R();}
+function strike(p){const m=g.deck[g.sel];if(g.phase!="hunt"||g.busy||g.over||!m||g.php[p]<=0)return;const r=calc(m,p),T=TITANS[g.ti],was=g.php[p];
+ if(ut("first")&&!g.fu)g.fu=1;if(r.heart)g.ru=1;if(r.block)g.bu++;g.st=r.t?0:g.st+1;
+ let dmg=r.d+r.tie+(r.t?ut("thorns"):0);g.php[p]=Math.max(0,was-dmg);const broke=!g.php[p],dead=g.php.every(v=>!v);
+ g.deck.splice(g.sel,1);g.sel=null;
+ let t=dead?0:r.t+(power("molten")?3:0)+(power("burn")?3:0);g.hp=Math.max(0,g.hp-t);if(!dead&&g.hp>0&&ut("steal"))g.hp=Math.min(g.mx,g.hp+ut("steal"));
+ say("⚔️ "+CARDS[m.i][0]+" hits the "+PN[p].toLowerCase()+" for "+dmg+(r.tie?" (Fist +"+r.tie+")":"")+(dead?".":". You take "+t+(r.block?" (blocked the blow)":"")+"."));
+ if(broke){g.got+=PSH;SV.sh+=PSH;say("💥 "+PN[p]+" broken! "+T.pw[p][1]+" is gone. +"+PSH+" shards.");}
+ if(!dead&&power("regen"))g.php=g.php.map(v=>v?Math.min(T.hp,v+3):0);
+ const q=[];
+ if(g.hp<=0&&!dead){const ri=g.deck.findIndex(c=>fxo(c).revive);let h=0,src="";if(ri>=0){const c=g.deck.splice(ri,1)[0];h=Math.round(g.mx*fxo(c).revive);src=CARDS[c.i][0];}else if(g.rev.length){h=Math.round(g.mx*g.rev.shift());src="Passive revival";}if(h){g.hp=h;q.push({who:"You",src,hp:h});}}
+ const th=SV.th;th.hp[g.ti]=g.php.slice();
+ if(dead){g.got+=KSH;SV.sh+=KSH;th.k[g.ti]++;if(!th.best[g.ti]||th.cur[g.ti]<th.best[g.ti])th.best[g.ti]=th.cur[g.ti];th.cur[g.ti]=0;th.hp[g.ti]=null;g.over=1;g.won=1;}
+ else if(g.hp<=0||!g.deck.some(c=>!isU(c.i))){g.over=1;g.won=0;}
+ else intent();
+ sav();g.busy=1;g.fx={p,d:dmg,t,broke};R();const gg=g;
+ setTimeout(()=>{if(g!==gg)return;g.fx=null;const end=()=>{if(g!==gg)return;g.busy=0;R();if(dead){rain(UPC,50);}};if(q.length){R();angelFx(q,end);}else end();},calm()?100:900);
+ if(broke&&!calm()){const el=document.getElementById("part"+p);if(el){const b=el.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2,FIRE,30,230,100,10,24);}}}
+function titanArt(i,hp,fx){const T=TITANS[i],c=T.c,cls=k=>"tp"+(hp&&!hp[k]?" gone":"")+(fx&&fx.p==k?" hit":""),id=k=>fx===false?"":' id="part'+k+'"';
+ const head=['<path d="M76 24l14-12h20l14 12v30l-14 10H90L76 54z"/>','<path d="M90 68Q60 50 56 24M110 68Q140 50 144 24M100 66V30" fill="none" stroke="'+c+'" stroke-width="10"/><ellipse cx="54" cy="22" rx="15" ry="11"/><ellipse cx="146" cy="22" rx="15" ry="11"/><ellipse cx="100" cy="26" rx="20" ry="16"/>','<path d="M80 30L62 2l30 18h16l30-18-18 28v22l-20 16-20-16z"/>'][i];
+ const arms=['<path d="M62 72L26 82 14 140l22 14 18-12-4-40 16-6zM138 72l36 10 12 58-22 14-18-12 4-40-16-6z"/>','<path d="M66 80Q14 70 24 120t-8 40q34 0 30-38 0-22 24-22zM134 80q52-10 42 40t8 40q-34 0-30-38 0-22-24-22z"/>','<path d="M66 76L4 34l12 46-12 10 22 8-8 22 52-18zM134 76l62-42-12 46 12 10-22 8 8 22-52-18z"/>'][i];
+ return '<svg class="titan" viewBox="0 0 200 180" role="img" aria-label="'+T.n+'" style="--tc:'+c+'"><path class="body" d="M62 68h76l-8 70 16 36h-30l-16-26-16 26H54l16-36z"/><g'+id(1)+' class="'+cls(1)+'">'+arms+'</g><g'+id(0)+' class="'+cls(0)+'">'+head+'<path class="eye" d="'+(i==1?"M46 20h8M142 20h8M90 24h7M103 24h7":"M86 34l10 4M114 34l-10 4")+'"/></g><g'+id(2)+' class="'+cls(2)+'"><path class="core" d="M100 118C78 102 80 84 92 84q6 0 8 7 2-7 8-7c12 0 14 18-8 34z"/></g></svg>';}
+const bar=(v,m,c)=>'<span class="hbar"><i style="width:'+100*v/m+'%;background:'+c+'"></i><em>'+v+"/"+m+"</em></span>";
+function titanCard(){const left=huntsLeft(),th=SV.th;
+ const list=TITANS.map((T,i)=>{const h=partHp(i),tot=h.reduce((a,b)=>a+b),lv=SV.rel[RELS[i].id]||0;
+  return '<div class="tn" style="--tc:'+T.c+'">'+titanArt(i,h,false)+'<div><b>'+T.n+"</b>"+bar(tot,T.hp*3,T.c)+'<button class="ib" '+(left?"":"disabled ")+'onclick="startHunt('+i+')">'+(tot<T.hp*3?"Resume hunt":"Hunt")+"</button></div></div>";}).join("");
+ const forgeL=RELS.map((r,i)=>{const lv=SV.rel[r.id]||0;return '<div class="fg"><i>'+r.ic+"</i><span><b>"+r.n+(lv?" Lv "+lv:"")+"</b><small>"+r.d(lv||1)+(lv&&lv<3?" Next: "+r.d(lv+1):"")+'</small></span>'+(lv<3?'<button class="ib" '+(!th.k[i]||SV.sh<RCOST[lv]?"disabled ":"")+'onclick="forge('+i+')">'+(!th.k[i]?"🔒 Kill "+TITANS[i].n.split(" ")[1]:(lv?"Upgrade":"Forge")+" 🔷"+RCOST[lv])+"</button>":"<b>Max</b>")+"</div>";}).join("");
+ const trophies='<div class="trophies">'+TITANS.map((T,i)=>'<span class="'+(th.k[i]?"won":"")+'">🏆<b>'+T.n+"</b><small>"+(th.k[i]?th.k[i]+" slain, best in "+th.best[i]+(th.best[i]>1?" hunts":" hunt"):"Not slain")+"</small></span>").join("")+"</div>";
+ return '<article class="lair" style="--lc:#f97316"><div><h3>🐲 Titan Hunt</h3><p class="m">'+left+" of "+HUNTS+" hunts left today. 🔷 "+SV.sh+" Titan Shards.</p>"+list+'<h4>⚒️ Relic forge</h4>'+forgeL+"<h4>Trophy wall</h4>"+trophies+"</div></article>";}
+function huntHtml(){const T=TITANS[g.ti],m=g.sel!=null?g.deck[g.sel]:null,fx=g.fx,hide=power("hide");
+ let h='<h1 style="font-size:26px;margin:4px 0">'+T.n+'</h1><div class="arena hunt">'+(fx&&fx.d?'<div class="dmg">-'+fx.d+"</div>":"")+titanArt(g.ti,g.php,fx)+(fx&&fx.t?'<p class="ouch">You take '+fx.t+"</p>":"")+"</div>";
+ if(g.over&&!g.busy)return h+'<div class="card" style="text-align:center"><h2>'+(g.won?"🏆 Titan slain!":g.hp?"Out of cards":"💀 You fell")+"</h2><p>"+(g.got?"You earned 🔷 "+g.got+" Titan Shards.":"No parts broke this time.")+(g.won?"":" The damage you dealt stays.")+'</p><button class="go" onclick="UI.page=\'o\';again()">Back to other modes</button></div>';
+ h+='<div class="intent">Next attack: <b>'+ST[g.int.k]+" "+(hide?"?":g.int.v)+'</b><small>Your card guards with that stat. You take the difference.</small></div><div class="parts">'+[0,1,2].map(p=>{const hp=g.php[p],r=m&&hp?calc(m,p):null,w=T.pw[p];
+  return '<button class="part'+(r?" aim":"")+'" '+(!r||g.busy?"disabled ":"")+'onclick="strike('+p+')"><b>'+PN[p]+"</b><em>"+(hp?"Weak to "+ST[T.weak[p]]:"Broken")+"</em>"+bar(hp,T.hp,T.c)+"<small>"+(hp?w[1]+": "+w[2]:"Power gone")+"</small>"+(r?'<strong>Deal '+(r.d+r.tie)+(hide?"":", take "+r.t)+"</strong>":"")+"</button>";}).join("")+"</div>";
+ h+='<p style="text-align:center">❤️ '+g.hp+"/"+g.mx+". "+(m?"Now tap a body part.":"Tap a card. Each one works only once.")+"</p>"+(rl("fang")?'<button class="b" '+(m&&g.ru<g.rl.lv?"":"disabled ")+'onclick="swapHunt()">🦷 Swap the chosen card ('+(g.rl.lv-g.ru)+" left)</button>":"");
+ h+='<div class="grid hand">'+g.deck.map((c,j)=>isU(c.i)?"":'<button class="cb'+(g.sel===j?" sel":"")+'" aria-pressed="'+(g.sel===j)+'" onclick="selCard('+j+')">'+mfc(c)+"</button>").join("")+"</div>";
+ const U=g.deck.filter(c=>isU(c.i));return h+(U.length?'<p class="m">Active utility: '+U.map(c=>CARDS[c.i][1]+" "+CARDS[c.i][0]).join(", ")+"</p>":"")+'<div class="log">'+g.log.map(x=>"<p>"+x+"</p>").join("")+'</div><button class="b" onclick="UI.page=\'o\';again()">Retreat (damage stays)</button>';}
 // ---- side modes: Gem Pit (push your luck) and Cursed Duel (once a day)
-const PIT=[50,60,110,230,450],PDEST=30,PITFEE=120,DUELPAY=300,DUELBONUS=100,DUELTRIES=3;
+const PIT=[50,60,110,230,450],PDEST=20,PITFEE=120,DUELPAY=300,DUELBONUS=100,DUELTRIES=3;
 // stage tiers [safe door, risky door]: fl = strength, b = big battle, ab = abilities, el = full deck (e Epic+, l Legendary+, u Unique), un = enemy Utility copies
 const PITDECK=[10,30,35,20,5];
 const SPOIL=[[20,35,30,12,3],[10,30,35,20,5],[5,20,35,30,10],[0,10,30,40,20]]; // card boon odds improve each stage
 const TIER=[[{fl:4,b:0,ab:0,el:"",un:0},{fl:7,b:0,ab:0,el:"",un:1}],[{fl:6,b:0,ab:0,el:"",un:1},{fl:8,b:0,ab:1,el:"e",un:3}],[{fl:9,b:0,ab:0,el:"",un:5},{fl:10,b:0,ab:1,el:"e",un:6}],[{fl:7,b:1,ab:1,el:"e",un:4},{fl:9,b:1,ab:2,el:"e",un:5}],[{fl:8,b:1,ab:2,el:"e",un:5},{fl:10,b:1,ab:3,el:"l",un:6}]],DUELTIER={fl:1,b:1,ab:2,el:"e",un:0};
-const CURSES=["🐾 No pets","💔 You start at half HP","⚔️ Your cards lose 2 from every stat","🩸 You lose 3 HP every round","🧰 The boss carries 3 gear cards"],DL={"":"Mixed deck",e:"Epic+ deck",l:"Legendary+ deck",u:"Unique deck"};
-const today=()=>new Date().toLocaleDateString("en-CA"),dayN=()=>Math.floor(Date.parse(today())/864e5),curseDay=()=>{const a=dayN()%5;return [a,(a+1+Math.floor(dayN()/5)%4)%5];},duelLeft=()=>{const d=SV.duel;return d&&typeof d=="object"&&d.d==today()?(d.w?0:DUELTRIES-d.n):DUELTRIES;};
+const CURSES=["🐾 No pets","💔 You start at half HP","⚔️ Your cards lose 2 from every stat","🩸 You lose 3 HP every round","🧰 The boss carries 3 gear cards","🧬 No passives","🎲 The boss picks every stat"],DPAY=[150,250,400,600],DL={"":"Mixed deck",e:"Epic+ deck",l:"Legendary+ deck",u:"Unique deck"};
+const today=()=>new Date().toLocaleDateString("en-CA"),dayN=()=>Math.floor(Date.parse(today())/864e5),curseOff=i=>i==0&&![SV.ceq,SV.ceq2].some(n=>n&&SV.cmp[n])?"No pet equipped":i==5&&!SV.eq.some(n=>PM[n]&&SV.pas[n])?"No passive equipped":"",offered=()=>{let x=Math.imul(dayN(),2654435761)>>>0;const a=CURSES.map((c,i)=>i);for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=(x>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,3);},curses=()=>(SV.dcs||[]).filter(i=>offered().includes(i)&&!curseOff(i)),duelLeft=()=>{const d=SV.duel;return d&&typeof d=="object"&&d.d==today()?(d.w?0:DUELTRIES-d.n):DUELTRIES;};
 const PITART='<svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="90" fill="#10183a"/><ellipse cx="100" cy="66" rx="86" ry="22" fill="#6b5a4a"/><ellipse cx="100" cy="66" rx="72" ry="16" fill="#05030a"/><g class="bob"><path d="M82 30l10-12h16l10 12-18 24z" fill="#4cc9f0"/><path d="M82 30h36M92 18l8 36 8-36" stroke="#d8f6ff" fill="none"/></g><g class="bob b2"><path d="M46 46l6-8h10l6 8-11 14z" fill="#f0abfc"/><path d="M134 40l7-9h11l7 9-12.5 16z" fill="#ffd977"/></g></svg>',
 DUELART='<svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="90" fill="#230a1e"/><path class="ember" d="M48 90C26 62 58 56 52 28C72 42 68 56 80 58C76 34 94 24 100 2C108 24 126 34 120 58C134 56 128 40 148 28C142 56 176 62 152 90Z" fill="#8b35e8"/><path d="M100 24c-19 0-29 12-29 27 0 10 5 14 10 17v12h38V68c5-3 10-7 10-17 0-15-10-27-29-27z" fill="#eadfc5"/><circle cx="89" cy="51" r="8" fill="#230a1e"/><circle cx="111" cy="51" r="8" fill="#230a1e"/><circle class="ember" cx="89" cy="51" r="3" fill="#ff4d6a"/><circle class="ember" cx="111" cy="51" r="3" fill="#ff4d6a"/><path d="M100 58l-5 9h10zM91 70v10M100 70v10M109 70v10" stroke="#230a1e" stroke-width="3" fill="#230a1e"/></svg>';
 const ladder=n=>'<div class="ladder">'+PIT.map((v,i)=>'<span class="'+(i<n?"lit":"")+'">💎<b>+'+v+"</b></span>").join("")+"</div>";
-function modesHtml(){const left=duelLeft(),[a,b]=curseDay(),lair=(col,art,t,body,off,fn,btn)=>'<article class="lair" style="--lc:'+col+'">'+art+"<div><h3>"+t+"</h3>"+body+'<button class="go" '+(off?"disabled ":"")+'onclick="startMode(\''+fn+'\')">'+btn+"</button></div></article>";
- return '<section class="depths"><h2>Treasure Depths</h2>'+lair("#4cc9f0",PITART,"The Gem Pit",ladder(5)+'<p class="m">Pick doors, scout foes, cash out when you dare.</p>',SV.gems<PITFEE,"pit","Descend for 💎 "+PITFEE)+lair("#a855f7",DUELART,"The Cursed Duel",'<p class="curse">'+CURSES[a]+'</p><p class="curse">'+CURSES[b]+'</p><p class="m">Today’s boss: '+FB[CF[dayN()%5]][0]+". "+left+" of "+DUELTRIES+" tries left. Win 💎 "+DUELPAY+", +💎 "+DUELBONUS+" with half HP left.</p>",!left,"duel",left?"Accept the curses":"No tries left")+"</section>";}
+function toggleCurse(i){if(curseOff(i)||!offered().includes(i))return;const c=curses(),j=c.indexOf(i);if(j>=0)c.splice(j,1);else if(c.length<3)c.push(i);else return;SV.dcs=c;sav();R();}
+function modesHtml(){const left=duelLeft(),cs=curses(),lair=(col,art,t,body,off,fn,btn)=>'<article class="lair" style="--lc:'+col+'">'+art+"<div><h3>"+t+"</h3>"+body+'<button class="go" '+(off?"disabled ":"")+'onclick="startMode(\''+fn+'\')">'+btn+"</button></div></article>";
+ const chips='<div class="curses">'+offered().map(i=>{const t=CURSES[i],on=cs.includes(i),why=curseOff(i);return '<button class="chip'+(on?" on":"")+'" aria-pressed="'+on+'" '+(why||(!on&&cs.length>=3)?"disabled ":"")+'onclick="toggleCurse('+i+')">'+t+(why?"<small>"+why+"</small>":"")+"</button>";}).join("")+"</div>";
+ const meter='<div class="meter">'+DPAY.map((v,i)=>'<span class="'+(i<=cs.length?"lit":"")+'">'+"💀".repeat(i)+(i?"":"None")+"<b>💎 "+v+"</b></span>").join("")+"</div>";
+ return '<section class="depths"><h2>Other modes</h2>'+titanCard()+lair("#4cc9f0",PITART,"The Gem Pit",ladder(5)+'<p class="m">Pick doors, scout foes, cash out when you dare.</p>',SV.gems<PITFEE,"pit","Descend for 💎 "+PITFEE)+lair("#a855f7",DUELART,"The Cursed Duel",'<p class="m">Today’s boss: <b>'+FB[CF[dayN()%5]][0]+"</b>. "+left+" of "+DUELTRIES+" tries left. Relics stay outside.</p><p>Today’s curses, pick any ("+cs.length+"/3). New ones tomorrow.</p>"+chips+meter+'<p class="m">+💎 '+DUELBONUS+" if you win with half HP left.</p>",!left,"duel",left?(cs.length?"Accept "+cs.length+" curse"+(cs.length>1?"s":""):"Fight without curses"):"No tries left")+"</section>";}
 function mkFoe(t,cat,fb,sp){const lg=g.log.slice();g.fl=t.fl;g.node={t:fb?"f":t.b?"b":"n",c:cat};enemy(!!t.b||fb);g.log=lg;const e=g.e;e.un=t.un;e.uc=t.un?CARDS.find(c=>c[4]==4&&c[5]["cat"+cat]>0):null;e.lim=g.lim;e.fb=fb;e.dl=DL[t.el];
  if(t.el){const U=uqOf(cat),byR=r=>CARDS.map((c,i)=>i).filter(i=>CARDS[i][4]==cat&&CARDS[i][2]==r),A=t.el=="e"?byR(3).concat(byR(4)):t.el=="l"?byR(4).concat(U):U;e.deck=Array.from({length:8},()=>A[rnd(0,A.length-1)]);}
  e.sp=sp||SP.slice().sort(()=>Math.random()-.5).slice(0,t.ab);return e;}
@@ -697,21 +847,22 @@ function useFoe(e){g.e=e;g.lim=e.lim;g.node={t:e.fb?"f":e.boss?"b":"n",c:e.cat};
 function nextDoors(){g.shr=0;const T=TIER[g.n],c=()=>CF[rnd(0,4)];g.doors=[mkFoe(T[0],c()),mkFoe(T[1],c())];g.phase="pit";R();}
 function startMode(m){const duel=m=="duel";if(g||(duel?duelLeft()<=0:SV.gems<PITFEE))return;
  if(duel){const d=SV.duel&&typeof SV.duel=="object"&&SV.duel.d==today()?SV.duel:{d:today(),n:0,w:0};d.n++;SV.duel=d;}else SV.gems-=PITFEE;sav();begin();
- const O=PITDECK;g.mode=m;g.n=0;g.pay=0;g.prize=0;g.deck=draw(0,6,O,0).concat(draw(0,2,O,1)).map(i=>({i,u:0}));
+ const O=PITDECK;g.mode=m;g.n=0;g.pay=0;g.prize=0;const U=[],ok=PUPOOL(duel?CF[dayN()%5]:null);for(let t=0;U.length<2&&t<200;t++){const i=draw(0,1,O,1)[0];if(ok.includes(i)&&!U.includes(i))U.push(i);}g.deck=draw(0,6,O,0).concat(U).map(i=>({i,u:0}));
  if(!duel){g.cho=PCLASS.map(x=>x[0]).sort(()=>Math.random()-.5).slice(0,3);UI.pc=null;g.phase="pitclass";R();return;}
- const cs=curseDay();if(cs.includes(0))g.pets=[];if(cs.includes(1))g.hp=Math.ceil(g.mx/2);if(cs.includes(2))g.dc=1;if(cs.includes(3))g.bleed=1;
- const e=mkFoe(DUELTIER,CF[dayN()%5],true,[SP[(dayN()*3)%SP.length],SP[(dayN()*3+3)%SP.length]]);if(cs.includes(4)){const P=EPOOL();e.xu=[0,1,2].map(()=>P[rnd(0,P.length-1)]);}useFoe(e);}
+ const cs=curses();g.cn=cs.length;g.rl=null;if(cs.includes(5)){g.eq=[];g.rev=[];g.mx=g.hp=100;}if(cs.includes(6))g.curse=1;if(cs.includes(0))g.pets=[];if(cs.includes(1))g.hp=Math.ceil(g.mx/2);if(cs.includes(2))g.dc=1;if(cs.includes(3))g.bleed=1;
+ const e=mkFoe(DUELTIER,CF[dayN()%5],true,[SP[(dayN()*3)%SP.length],SP[(dayN()*3+3)%SP.length]]);if(cs.includes(4)){const P=EPOOL();e.xu=P.sort(()=>Math.random()-.5).slice(0,3);}useFoe(e);}
 function modeEnd(won){const pit=g.mode=="pit";g.won=won;
  if(won){const e=g.e;gotE(e.key);if(e.sp&&e.sp.length)SV.ab[e.key]=[...new Set((SV.ab[e.key]||[]).concat(e.sp))];
   if(pit){g.n++;g.prize+=Math.round(PIT[g.n-1]*(g.rk?2:1));if(g.n<5){g.mix=pitMix();g.pu=g.deck.some(canUp)?0:1;g.pk=0;g.phase="pitup";R();return;}g.over=1;SV.gems+=g.prize;}
-  else{g.over=1;g.prize=DUELPAY+(g.hp>=g.mx/2?DUELBONUS:0);SV.gems+=g.prize;SV.duel.w=1;SV.q.fb=SV.q.fb||{};SV.q.fb[e.key]=1;}}
+  else{g.over=1;g.prize=DPAY[g.cn||0]+(g.hp>=g.mx/2?DUELBONUS:0);SV.gems+=g.prize;SV.duel.w=1;SV.q.fb=SV.q.fb||{};SV.q.fb[e.key]=1;}}
  else{g.over=1;g.prize=0;}
  sav();g.phase="pit";R();}
 function cashOut(){if(g.phase!="pit"||g.over||!g.n)return;g.over=1;SV.gems+=g.prize;sav();R();}
-const PUPOOL=c=>CARDS.map((x,i)=>i).filter(i=>isU(i)&&!Object.keys(CARDS[i][5]).some(k=>["cheap","gold","luck","heal"].includes(k)||(/^cat/.test(k)&&k!="cat"+c))),PCLASS=[[0,"🏰","Kingdom","Knights and steady fighters."],[1,"🌲","Wild","Beasts and tricksters."],[2,"🔮","Arcane","Mages and spellcraft."],[5,"☠️","Undead","Bones, curses and endurance."],[6,"🌋","Elemental","Raw fire, frost and storm."]];
+// utility cards that can actually do something in a side mode: no shop/gold/risk/after-win healing/map cards, no category pacts, and "vs" cards only against the boss you know you face
+const PUPOOL=vs=>CARDS.map((x,i)=>i).filter(i=>isU(i)&&!Object.keys(CARDS[i][5]).some(k=>["cheap","gold","luck","heal","sight"].includes(k)||/^cat/.test(k)||(/^vs/.test(k)&&k!="vs"+vs))),PCLASS=[[0,"🏰","Kingdom","Knights and steady fighters."],[1,"🌲","Wild","Beasts and tricksters."],[2,"🔮","Arcane","Mages and spellcraft."],[5,"☠️","Undead","Bones, curses and endurance."],[6,"🌋","Elemental","Raw fire, frost and storm."]];
 const PCM=Object.fromEntries(PCLASS.map(x=>[x[0],x])),CLS={0:["#b45309","#fbbf24"],1:["#166534","#4ade80"],2:["#6d28d9","#c084fc"],5:["#3f3f5a","#a78bfa"],6:["#b91c1c","#fb923c"]},clsCards=c=>CARDS.map((x,i)=>i).filter(i=>CARDS[i][4]==c&&CARDS[i][2]<=4&&!isU(i)),tt=i=>CARDS[i][3].reduce((a,b)=>a+b,0);
 const cstat=c=>{const L=clsCards(c);return [0,1,2].map(k=>Math.round(L.reduce((a,i)=>a+CARDS[i][3][k],0)/L.length));};
-function pitMix(){const w=SPOIL[g.n-1],pu=PUPOOL(g.cls).filter(i=>!capd(i)),o=[];let t=0;while(o.length<6&&t++<80){const i=Math.random()<.4&&pu.length?pu[rnd(0,pu.length-1)]:draw(4,1,w,0)[0];if(i!=null&&!o.includes(i))o.push(i);}return o;} // each of the 6 reward slots is randomly a card or a Utility card (about 40% Utility), so any split is possible
+function pitMix(){const w=SPOIL[g.n-1],pu=PUPOOL().filter(i=>!capd(i)),o=[];let t=0;while(o.length<6&&t++<80){const i=Math.random()<.4&&pu.length?pu[rnd(0,pu.length-1)]:draw(4,1,w,0)[0];if(i!=null&&!o.includes(i))o.push(i);}return o;} // each of the 6 reward slots is randomly a card or a Utility card (about 40% Utility), so any split is possible
 const eqRow=(ic,n,col,tag,d)=>'<div class="eqr" style="--rc:'+col+'"><i>'+ic+"</i><span><b>"+n+"</b> "+tag+"<small>"+d+"</small></span></div>";
 function equipDetail(){const P=SV.eq.map(n=>PM[n]).filter(Boolean),C=[SV.ceq,SV.ceq2].filter(n=>n&&SV.cmp[n]).map(n=>CM[n]);if(!P.length&&!C.length)return"";
  return '<section class="panel"><h2>What you have equipped</h2>'+P.map(p=>eqRow(p[1],p[0],pcol(p[2]),rarTag(p[2]),p[4])).join("")+C.map(c=>eqRow(c[1],c[0],ccol(c[2]),ctag(c[2]),c[4]+" Once per "+(c[2]==6?"tower":"run")+".")).join("")+"</section>";}
@@ -720,7 +871,7 @@ function eqRun(){const P=(g.eq||[]).map(n=>PM[n]).filter(Boolean),C=(g.pets||[])
 function classHtml(){const ch=g.cho||[],sel=ch.includes(UI.pc)?UI.pc:null,first=!g.cseen,bn=["STR","CHA","WIS"],cl=["#ef6a6e","#60a5fa","#c084fc"];g.cseen=1;
  return "<h1>Choose your class</h1>"+'<p class="m">Three classes appear each run. You get every Common to Legendary card of the class you pick, plus 2 random Utility cards that suit it.</p><div class="cls">'+ch.map((c,i)=>{const p=PCM[c],s=cstat(c);return '<button class="ccl'+(sel==c?" on":"")+(first?" deal":"")+'" data-c="'+c+'" style="--c1:'+CLS[c][0]+";--c2:"+CLS[c][1]+";--d:"+i*.14+'s" onclick="UI.pc='+c+';R()"><span class="cpo">'+p[1]+"</span><b>"+p[2]+"</b><small>"+p[3]+'</small><span class="cbs">'+s.map((v,k)=>"<span><em>"+bn[k]+'</em><u><i style="width:'+Math.min(100,v*5)+"%;background:"+cl[k]+'"></i></u><em>'+v+"</em></span>").join("")+"</span><small>"+clsCards(c).length+" cards</small></button>";}).join("")+"</div>"+(sel==null?'<p class="m" style="text-align:center">Tap a class to see its cards.</p>':classDetail(sel));}
 function classDetail(c){const L=clsCards(c),best=L.slice().sort((a,b)=>tt(b)-tt(a))[0];return '<div class="panel"><h2>'+PCM[c][1]+" "+PCM[c][2]+'</h2><p class="m">Strongest card: '+CARDS[best][1]+" <b>"+CARDS[best][0]+"</b> ("+CARDS[best][3].join(" / ")+')</p><div class="rg">'+L.map(i=>'<span class="ri" style="--rc:'+RC[CARDS[i][2]]+'" title="'+CARDS[i][0]+'">'+CARDS[i][1]+"</span>").join("")+'</div><button class="go" onclick="pitClass('+c+')">Choose '+PCM[c][2]+"</button></div>";}
-function pitClass(c){if(g.phase!="pitclass"||g.busy||!(g.cho||[]).includes(c))return;const gg=g,fin=()=>{g.busy=0;g.cls=c;const P=PUPOOL(c).sort(()=>Math.random()-.5).slice(0,2);g.deck=clsCards(c).concat(P).map(i=>({i,u:0}));say("⚔️ You chose the "+PCM[c][2]+" class.");nextDoors();};
+function pitClass(c){if(g.phase!="pitclass"||g.busy||!(g.cho||[]).includes(c))return;const gg=g,fin=()=>{g.busy=0;g.cls=c;const P=PUPOOL().sort(()=>Math.random()-.5).slice(0,2);g.deck=clsCards(c).concat(P).map(i=>({i,u:0}));say("⚔️ You chose the "+PCM[c][2]+" class.");nextDoors();};
  if(calm()){fin();return;}g.busy=1;document.querySelectorAll(".ccl").forEach(b=>b.classList.add(b.dataset.c==c?"won":"fade"));setTimeout(()=>{if(g===gg&&g.phase=="pitclass")fin();},750);}
 function pitPick(i){if(g.phase!="pitup"||g.pk)return;const c=g.mix[i];g.deck.push({i:c,u:0});g.pk=1;say((isU(c)?"🧰 ":"🃏 ")+"You took "+CARDS[c][0]+".");pitBack();}
 function pitBack(){if(g.pu&&g.pk)nextDoors();else{g.phase="pitup";R();}}
@@ -738,14 +889,16 @@ function modeHtml(){if(g.over){const d=g.mode=="duel";return "<h1>"+(d?"Cursed D
 function useSlot(n){if(n==SLOT||g)return;try{localStorage.setItem("tod-slot",n);location.reload();}catch(x){}}
 function clearSlot(){try{localStorage.removeItem(SKEY);localStorage.removeItem(RK);}catch(x){}location.reload();}
 function unlockAll(){SV.c=CARDS.map(c=>c[0]);SV.e=enemyNames();PAS.forEach(p=>SV.pas[p[0]]=SV.pas[p[0]]||1);CMP.forEach(c=>SV.cmp[c[0]]=SV.cmp[c[0]]||1);cosKeys().forEach(k=>SV.wd.u[k]=1);
- SV.slots=5;SV.end=1;SV.gems=Math.max(SV.gems,999999);const q=SV.q;[["tc",1],["win",1],["pd",50],["six",10],["ht",5],["sc",3],["rich",1]].forEach(([k,v])=>q[k]=Math.max(v,q[k]||0));q.fb={};CF.forEach(c=>q.fb[FB[c][0]]=1);
+ SV.slots=5;SV.end=1;SV.sh=Math.max(SV.sh,999);RELS.forEach(r=>SV.rel[r.id]=3);SV.gems=Math.max(SV.gems,999999);const q=SV.q;[["tc",1],["win",1],["pd",50],["six",10],["ht",5],["sc",3],["rich",1]].forEach(([k,v])=>q[k]=Math.max(v,q[k]||0));q.fb={};CF.forEach(c=>q.fb[FB[c][0]]=1);
  if((SV.b.sc||0)<80)SV.b={sc:80,tw:8,fl:10,en:true};sav();shut();}
 function homeHtml(){chkQ();const tb=(k,i,l)=>'<button class="'+(UI.tab==k?"on":"")+'" onclick="UI.tab=\''+k+'\';R()"><i>'+i+"</i>"+l+"</button>";
  return '<div class="hud"><div class="who"><button class="av" aria-label="Save slots" title="Save slots" onclick="pop({saves:1})">'+avE()+"</button><span><h1>Tower of Doom</h1><small>"+wCur("ti")[2]+'</small></span></div><div class="who"><span class="gem">💎 '+num(SV.gems)+'</span><button class="ib" onclick="pop(\'info\')">ⓘ Info</button></div></div>'+(UI.msg?'<div class="card">'+UI.msg+'<button class="b" onclick="UI.msg=\'\';R()">OK</button></div>':"")+'<nav class="nav">'+tb("b","⚔️","Tower")+tb("h","🎁","Vault")+tb("w","🎨","Wardrobe")+tb("c","📖","Logbook")+"</nav>"+(UI.tab=="b"?battlePage():UI.tab=="h"?chestPage():UI.tab=="w"?wardPage():collPage());}
 function battlePage(){const b=SV.b||{},myth=CMP.some(c=>c[2]==6&&SV.cmp[c[0]]),tile=(cls,x,m,l,col)=>'<button class="lo '+cls+'" style="--rc:'+(col||"#6d5c99")+'" title="'+l+'" aria-label="'+l+'" onclick="pop('+m+')">'+x+"</button>";
  let P="",C="";for(let i=0;i<5;i++){const n=SV.eq[i];P+=i>=SV.slots?tile("lock","🔒<small>💎 "+(i==3?"1,500":"4,000")+"</small>","{buy:"+i+"}","Locked slot"):n?tile("",PM[n][1],"{pas:"+i+"}",n,pcol(PM[n][2])):tile("add","+","{pas:"+i+"}","Empty passive slot");}
  [SV.ceq,SV.ceq2].forEach((n,i)=>{C+=i&&!myth?tile("lock","🔒<small>Mythic</small>","{lock:1}","Locked pet slot"):n&&SV.cmp[n]?tile("",CM[n][1],"{pet:"+i+"}",n,ccol(CM[n][2])):tile("add","+","{pet:"+i+"}","Empty pet slot");});
- return '<div class="panel" style="text-align:center"><small class="m">🏆 Highest reach</small><h2>'+(b.tw?(b.en?"Endless tower "+(b.tw-3):"Tower "+b.tw+" of 3")+", floor "+b.fl+" of 10":"No run yet")+'</h2></div><div class="load"><section class="panel"><h2>Passives</h2><div class="los">'+P+'</div></section><section class="panel"><h2>Pets</h2><div class="los one">'+C+'</div></section></div>'+equipDetail()+'<button class="go" onclick="begin()">⚔️ Enter the tower</button>'+modesHtml();}
+ return '<div class="panel" style="text-align:center"><small class="m">🏆 Highest reach</small><h2>'+(b.tw?(b.en?"Endless tower "+(b.tw-3):"Tower "+b.tw+" of 3")+", floor "+b.fl+" of 10":"No run yet")+'</h2></div><div class="load"><section class="panel"><h2>Passives</h2><div class="los">'+P+'</div></section><section class="panel"><h2>Pets</h2><div class="los one">'+C+'</div></section></div>'+relicSlot()+(UI.page=="m"?'<button class="go" onclick="begin()">⚔️ Enter the tower</button>'+equipDetail():modesHtml()+equipDetail())+subBar();}
+const goPage=k=>{UI.page=k;R();scrollTo(0,0);};
+const subBar=()=>'<nav class="sub" aria-label="Tower pages">'+[["m","🏰","Main tower"],["o","🌀","Other modes"]].map(([k,i,l])=>'<button class="'+(UI.page==k?"on":"")+'" onclick="goPage(\''+k+'\')">'+i+" "+l+"</button>").join("")+"</nav>";
 
 function collPage(){const own=n=>SV.c.includes(n),nm=i=>CARDS[i][0];
  const sub=(k,l)=>'<button class="tb sm'+(UI.ct==k?" on":"")+'" onclick="UI.ct=\''+k+'\';R()">'+l+"</button>",gp=(k,l)=>'<button class="tb sm'+(UI.gp==k?" on":"")+'" onclick="UI.gp=\''+k+'\';R()">'+l+"</button>";
@@ -788,6 +941,7 @@ function R(){cos();let h="";
   else if(p=="treward")h+="<h1>👑 Tower "+g.tw+" conquered!</h1>"+log+'<p class="m">Choose 1 of 3 Epic or Legendary cards:</p>'+pickGrid;
   else if(p=="merchant")h+=merchHtml();
   else if(p=="pit")h+=modeHtml();
+  else if(p=="hunt")h+=huntHtml();
   else if(p=="pitup")h+=spoilsHtml();
   else if(p=="pitclass")h+=classHtml();
   else if(p=="pitdes")h+=desHtml();
@@ -801,7 +955,9 @@ function R(){cos();let h="";
    else if(p=="botpick"&&!g.note)h+='<p class="m">👾 '+e.n+" is picking an attribute…</p>";
    else if(p=="fall")h+='<h2>💀 That blow would end your run.</h2><button class="b" onclick="useAb()">⏪ Use Time Hare to undo it</button><button class="b" onclick="dead();R()">Accept defeat</button>';
    else if(p=="lose")h+=(g.left?"<h2>🚪 You left tower ":"<h2>💀 You fell in tower ")+g.tw+", floor "+(g.fl+1)+".</h2>"+(g.gem?'<p class="m">💎 +'+g.gem+" gems earned this run.</p>":"")+'<button class="b" onclick="again()">Play again</button>';}}
+ const hs=document.querySelector(".hand"),sx=hs?hs.scrollLeft:0;
  document.getElementById("app").innerHTML=h;
+ const hn=document.querySelector(".hand");if(hn)hn.scrollLeft=sx;
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".ring[data-to]").forEach(r=>r.style.setProperty("--p",r.dataset.to))));
  const nt=g&&g.note&&document.getElementById("note");if(nt)nt.scrollIntoView({block:"nearest"});
  if(g&&g.upa){g.upa=0;setTimeout(upAnim,450);}
