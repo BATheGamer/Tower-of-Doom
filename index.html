@@ -432,6 +432,15 @@ body.ingame #amb{opacity:.4}
 .tp.aimable{cursor:pointer;animation:aim 1s ease-in-out infinite alternate}@keyframes aim{to{filter:drop-shadow(0 0 7px #ffe27a) brightness(1.2)}}
 @media (prefers-reduced-motion:reduce){.scene,.scene .hero,.scene .mon.lunge,.titan .pulse,.tp.aimable{animation:none}}
 body[data-ds=devil] .firehost .die::before{content:"";position:absolute;inset:19px 20px 17px;background:#1d0a22;border-radius:5px;z-index:-1}
+.ladder{display:grid!important;grid-template-columns:repeat(5,1fr);gap:4px}
+.opg{background:linear-gradient(90deg,#ffe27a,#ff4d8d,#a78bfa,#4cc9f0,#ffe27a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:gflow 3s linear infinite}
+.abil li.op{background:#1c0a2e;border-color:#f0abfc;box-shadow:0 0 12px #a855f7}.abil li.op b{background:linear-gradient(90deg,#ffe27a,#ff4d8d,#a78bfa,#4cc9f0);-webkit-background-clip:text;background-clip:text;color:transparent}.abil li.op span{color:#f5e6ff}
+.opfx{position:fixed;left:0;right:0;top:44%;z-index:960;text-align:center;pointer-events:none;font:700 34px Almendra,Georgia,serif}.opfx b{display:block}.opfx small{font-size:14px;color:#fff;text-shadow:0 2px 3px #000}
+.evo{position:fixed;inset:0;z-index:970;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;color:#fff;background:radial-gradient(circle,#3b0764ee,#05010af5)}.evo i{font-size:90px;font-style:normal}.evo b{font-size:28px}
+.nd.nt-x{animation:elite 1.2s ease-in-out infinite alternate}@keyframes elite{to{box-shadow:0 0 18px 5px #f43f5e}}
+.evo.elite{background:radial-gradient(circle,#7f1d1dee,#0a0103f5)}.evo.elite h2{letter-spacing:8px;color:#fecdd3;text-shadow:0 0 20px #f43f5e}
+.story{text-align:center;animation:cin .5s}.story .big{font-size:76px;filter:drop-shadow(0 0 18px #2dd4bf);animation:bob 2.4s ease-in-out infinite}.story .res{font-size:18px;color:#ffd977;animation:cin .5s}
+.sets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.sets span{padding:3px 10px;border-radius:99px;border:1px solid #6b7488;font-size:12px}.sets .on{border-color:#ffd24a;background:#ffd24a22;box-shadow:0 0 10px #ffd24a88}
 </style>
 </head>
 <body>
@@ -503,25 +512,31 @@ const kit=e=>{const xu=e.xu||[],sum=k=>xu.reduce((a,i)=>a+(CARDS[i][5][k]||0),0)
   +(dmg?tile("dm","+"+dmg,"damage a hit",from("dmg").concat(venom?["🐍"]:[],armor?["<br>your armor −"+armor]:[])):"")
   +(e.boss?tile("fu","×"+(e.fury||1).toFixed(1),"your hit power",["boss fury"]):"");
  const G=e.guard;if(!tiles&&!gear.length&&!sp.length&&!G)return"";
- const abil=(G?'<li class="guard'+(G.on?" on":"")+'"><i>🛡️</i><div><b>Boss Guard'+(G.on?" (triggered)":"")+"</b><span>"+(G.on?"It takes "+G.n+" less damage from every hit.":"A hit over "+Math.ceil(e.mx*GUARD)+" (75% of its HP) is cut to that, then it takes "+G.n+" less damage.")+"</span></div></li>":"")+sp.map(k=>'<li><i>⚠️</i><div><b>'+SPD[k][0]+"</b><span>"+SPD[k][1]+"</span></div></li>").join("");
+ const abil=(G?'<li class="guard'+(G.on?" on":"")+'"><i>🛡️</i><div><b>Boss Guard'+(G.on?" (triggered)":"")+"</b><span>"+(G.on?"It takes "+G.n+" less damage from every hit.":"A hit over "+Math.ceil(e.mx*GUARD)+" (75% of its HP) is cut to that, then it takes "+G.n+" less damage.")+"</span></div></li>":"")+sp.map(k=>'<li'+(OP.includes(k)?' class="op"':'')+'><i>'+(OP.includes(k)?'🌌':'⚠️')+'</i><div><b>'+SPD[k][0]+"</b><span>"+(e.elite&&SPW[k]||SPD[k][1])+"</span></div></li>").join("");
  const items=gear.map(i=>{const n=count(i),fx=CARDS[i][5],used=(fx.revive&&e.rv)||(fx.first&&e.fu)||(fx.block&&(e.bk||0)>=fx.block*n);
   return '<li class="'+(used?"used":"")+'"><i>'+CARDS[i][1]+(n>1?"<em>×"+n+"</em>":"")+"</i><div><b>"+CARDS[i][0]+"</b><span>"+(used?"Used up":Object.entries(fx).filter(([k])=>GEF[k]).map(([k,v])=>GEF[k](v*n)).join(". "))+"</span></div></li>";}).join("");
  const plates=G&&G.on?'<li><i>🛡️<em>×'+G.n+'</em></i><div><b>Guard Plate</b><span>Takes '+G.n+" less damage</span></div></li>":"";
  return '<section class="kit'+(e.boss?" boss":"")+'" aria-label="About '+e.n+'"><h3><span>'+e.em+"</span>"+e.n+"</h3>"+(tiles?'<div class="boost">'+tiles+"</div>":"")+(abil?'<ul class="abil">'+abil+"</ul>":"")+(items||plates?'<ul class="gear">'+plates+items+"</ul>":"")+"</section>";};
+const OP=["pierce","absorb","disable","mirror","doom"];
+Object.assign(SPD,{pierce:["Penetration","Half of each hit goes through your block. With no block left, it hits 25% harder."],absorb:["Absorption","Half the damage it deals becomes its shield."],disable:["Disability","Disables one more of your Utility cards every 2 turns."],mirror:["Mirror Hide","Reflects 30% of the damage you deal."],doom:["Doom Clock","Every 4th turn you lose 15% of max HP. Blocks can’t stop it."]});
+function opFx(keys,sub){keys.forEach((k,i)=>{const d=document.createElement("div");d.className="opfx";d.innerHTML='<b class="opg">'+SPD[k][0]+"!</b>"+(sub?"<small>"+sub+" disabled</small>":"");document.body.appendChild(d);d.animate([{opacity:0,scale:calm()?1:2.2},{opacity:1,scale:1,offset:.15},{opacity:1,scale:1,offset:.8},{opacity:0,scale:1}],{duration:1400,delay:i*300,fill:"both"}).onfinish=()=>d.remove();});}
+function evolve(){const e=g.e,i=e.evd||0;if(i>=(e.evo||0)||!(e.hp<=e.mx*[.5,.25][i]||g.rd>=[6,12][i]))return;const old=e.sp.find(k=>!OP.includes(k)),L=OP.filter(k=>!e.sp.includes(k)),k=L[rnd(0,L.length-1)];e.sp=e.sp.filter(x=>x!=old).concat(k);e.evd=i+1;if(k=="disable")e.ds=g.rd;say("🌌 "+e.n+" evolves: "+SPD[k][0]+"!");
+ const d=document.createElement("div");d.className="evo";d.innerHTML="<i>"+e.em+'</i><h2 class="opg">EVOLVED!</h2>'+(old?"<s>"+SPD[old][0]+"</s>":"")+'<b class="opg">'+SPD[k][0]+"</b><p>"+SPD[k][1]+"</p>";document.body.appendChild(d);d.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.9},{opacity:0}],{duration:2600,fill:"both"}).onfinish=()=>d.remove();
+ if(!calm())d.firstChild.animate([{scale:".4"},{scale:"1.7",filter:"brightness(4) drop-shadow(0 0 30px #f0abfc)",offset:.5},{scale:"1.2",filter:"drop-shadow(0 0 24px #a855f7)"}],{duration:1300,fill:"both"});}
 const CF=[0,1,2,5,6]; // categories that enemies can belong to (each fight node on the map gets one)
 const ENC={0:[["Goblin","👺"],["Bandit","🥷"],["Troll King","👹"],["Golem","🗿"],["Dark Knight","🛡️"]],1:[["Bat","🦇"],["Spider","🕷️"],["Wolf Pack","🐺"],["Cave Bear","🐻"],["Hydra","🐍"]],2:[["Slime","🟢"],["Imp","😈"],["Rogue Mage","🧙"],["Gargoyle","🗿"],["Warlock","🔮"]],5:[["Skeleton","💀"],["Ghoul","🧟"],["Wraith","👻"],["Vampire Bat","🦇"],["Death Knight","⚰️"]],6:[["Fire Sprite","🔥"],["Frost Imp","❄️"],["Storm Wisp","⚡"],["Stone Giant","🪨"],["Magma Beast","🌋"]]};
 const FB={0:["Tyrant King","🤴"],1:["Dragon Lord","🐉"],2:["Void Archmage","🧙"],5:["Lich King","☠️"],6:["Elemental Titan","🌋"]}; // final boss per category
 const TP=["","Elder ","Dread "],ev=i=>CARDS[i][3].map(v=>{const x=Math.max(0,v+(g.e.uc?g.e.uc[5]["cat"+g.e.cat]*g.e.un:0)+eut("all")-Math.min(8,ut("estat")));return g.e.slow>0?Math.round(x*(1-(g.e.sb||.2))):x;}); // enemies hold tower-1 copies (un) of their category Utility card (uc)
 // Map nodes: [icon, name, highlight colour]
-const NT={n:["👾","Battle","#6366f1"],b:["💀","Boss battle","#e5e7eb"],r:["🛏️","Rest","#f59e0b"],s:["🏪","Shop","#facc15"],k:["❓","Risk","#c084fc"],f:["🐉","Final boss","#ef4444"]};
-const NW={n:52,r:12.5,b:17,s:9.5,k:9.5}; // how common each node is: battle > rest = boss = shop > risk
+const NT={x:["👿","Elite","#f43f5e"],e:["📜","Story","#2dd4bf"],n:["👾","Battle","#6366f1"],b:["💀","Boss battle","#e5e7eb"],r:["🛏️","Rest","#f59e0b"],s:["🏪","Shop","#facc15"],k:["❓","Risk","#c084fc"],f:["🐉","Final boss","#ef4444"]};
+const NW={n:52,r:12.5,b:17,s:9.5,k:9.5,x:9,e:10}; // how common each node is: battle > rest = boss = shop > risk
 const WID=[3,4,4,5,5,4,4,3,2,1],LY=WID.length; // nodes per layer: branches out, then converges on the final boss
-const PR=[[8,14],[15,25],[30,45],[55,80],[100,140]],DP=30; // shop prices per rarity, destroy price
+const PR=[[8,14],[15,25],[30,45],[55,80],[100,140]],DP=36; // shop prices per rarity, destroy price
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 let g=null;
 const sv=m=>{if(m.s)return m.s;const c=CARDS[m.i],cap=c[2]==6?1e9:20;return c[3].map(v=>v>=cap?v:Math.min(cap,v+m.u*2));},canUp=m=>CARDS[m.i][4]!=4&&(CARDS[m.i][2]==6||sv(m).some(v=>v<20));
 const isU=i=>CARDS[i][4]==4,fxo=m=>CARDS[m.i][5]||{};
-const ut=k=>g.deck.reduce((a,m)=>a+(fxo(m)[k]||0),0)+pv(k); // total of one passive effect over your utility cards
+const ut=k=>g.deck.reduce((a,m)=>a+(m.off?0:fxo(m)[k]||0),0)+pv(k); // total of one passive effect over your utility cards
 const early=()=>{const v=pv("early");if(!v)return 0;if(g.phase=="hunt")return g.turn<=3?v:0;if(!g.e)return 0;if(["roll","rolling","rolled","pick","botpick"].includes(g.phase))return (g.rd||0)<3?v:0;return g.phase=="reveal"&&g.rd<=3?v:0;};
 const bsv=m=>{const a=early()+ut("all")+ut("cat"+CARDS[m.i][4])-(g.e&&(g.e.sp||[]).includes("curse")?2:0)-(g.dc?2:0);return sv(m).map(v=>Math.max(0,v+a));}; // stats used in battle
 const pr=s=>Math.max(1,Math.round(s.p*(1-Math.min(.6,ut("cheap"))))),dp=()=>Math.max(5,Math.round(DP*Math.pow(1.4,g.dn||0)*(1-Math.min(.6,ut("cheap"))))); // destroying gets 40% pricier with every card destroyed in the same shop
@@ -560,11 +575,11 @@ const gotC=n=>{if(!SV.c.includes(n)){SV.c.push(n);sav();}},gotE=n=>{if(!SV.e.inc
 const noteBest=()=>{const sc=(g.tw-1)*10+g.fl+1;if(sc>(SV.b.sc||0)){SV.b={sc,tw:g.tw,fl:g.fl+1,en:g.endless};sav();}};
 const UI={page:"m",tab:"b",ct:"c",gp:"cat"};
 const UP=.15; // chance that a drawn card slot is a Utility card
-const OAE=[30,25,22,16,7],OBE=[0,8,27,40,25]; // once you reach endless, reward odds drift towards these over 3 endless towers
-const rw=(t,te)=>{if(!g.endless)return t;const k=Math.min(1,(g.tw-3)/3);return t.map((v,i)=>v+(te[i]-v)*k);};
-const ucp=()=>g.endless?UP+Math.min(.1,(g.tw-3)*.03):UP; // utility chance also grows in endless
+const OAE=[52,28,13,7,0],OBE=[10,20,35,25,10]; // endless odds no longer improve
+const thin=()=>1-.5*Math.min(1,g.fl/9),lean=w=>{const o=w.map((v,i)=>i>1?v*thin():v);o[0]+=w.reduce((a,v,i)=>a+v-o[i],0);return o;},rw=t=>lean(t);
+const ucp=()=>UP*thin(); // utility chance also grows in endless
 const SO0=[32,28,20,13,7],SO1=[8,16,28,28,20],SU=.3; // shop odds: better rarities and 30% utilities, improving with floor and tower
-const shopOdds=()=>{const p=Math.min(1,(g.fl/9+g.tw-1)/3);return SO0.map((v,i)=>v+(SO1[i]-v)*p);};
+const shopOdds=()=>{const p=Math.min(1,(g.fl/9+g.tw-1)/3);return lean(SO0.map((v,i)=>v+(SO1[i]-v)*p));};
 const OA=[52,28,13,7,0],OB=[10,20,35,25,10],EL=[0,0,0,65,35]; // card odds: drafting and normal battles (OA), boss battles (OB), final boss reward (EL: Epic or Legendary only). Shops use WT below
 const WT=f=>{const t=Math.min(1,f/9);return W.map((w,i)=>w+(WE[i]-w)*t);};
 const capd=i=>isU(i)&&g&&g.deck&&!Object.keys(CARDS[i][5]).some(k=>/^cat/.test(k))&&g.deck.filter(m=>m.i==i).length>=2; // every Utility card except category pacts: max 2 copies
@@ -573,7 +588,7 @@ function draw(f,n,t,u){n=n||3;const o=[],w=t||WT(f);while(o.length<n){let x=Math
 function mkMap(){const m=[];
  WID.forEach((w,L)=>{const r=[];for(let j=0;j<w;j++){let t="n";
   if(L==LY-1)t="f";else if(L==LY-2)t=j?"s":"r";
-  else if(L>0){const ok=Object.keys(NW).filter(k=>k!="b"||L>=3),tot=ok.reduce((a,k)=>a+NW[k],0);let x=Math.random()*tot;t=ok.find(k=>(x-=NW[k])<0)||"n";}
+  else if(L>0){const ok=Object.keys(NW).filter(k=>(k!="b"&&k!="x")||L>=3),tot=ok.reduce((a,k)=>a+NW[k],0);let x=Math.random()*tot;t=ok.find(k=>(x-=NW[k])<0)||"n";}
   r.push({id:L+"-"+j,L,t,c:CF[rnd(0,CF.length-1)],to:[],x:(j+.5)/w+(w>1?(Math.random()-.5)*.06:0)});}m.push(r);});
  for(let L=0;L<LY-1;L++){const a=m[L],b=m[L+1];
   a.forEach(n=>{const k=Math.max(0,Math.min(b.length-1,Math.floor(n.x*b.length)));if(!n.to.includes(b[k]))n.to.push(b[k]);
@@ -589,18 +604,38 @@ function eDeck(cat,f,boss,fb,tb){const x=f*.17+tb*.25+(boss?.25+tb*.25:0)+(fb?.3
  for(let j=0;j<7;j++)d.push(pick(Math.random()<pc?cap:Math.max(0,Math.min(cap,Math.round(x+(Math.random()+Math.random()-1)*1.2)))));
  {const top=Math.max(...d.map(c=>CARDS[c][2])),lo=Math.max(boss?1:0,top-1);for(let j=rnd(1,2);j>0;j--)d.push(pick(lo));} // 1 or 2 extra cards one rarity below the deck's best (bosses never get Commons)
  return d;}
-function enemy(boss){const f=g.fl,tb=g.tw-1,fb=g.node.t=="f",hp=Math.max(1,Math.round((HB+f*HF+(fb?HX:boss?HM:0))*(1+HT*tb)*(1-Math.min(.6,ut("ehp"))))),cat=g.node.c!=null?g.node.c:CF[f%5],nm=fb?FB[cat]:ENC[cat][Math.min(4,f>>1)];
+function enemy(boss){g.deck.forEach(m=>delete m.off);const f=g.fl,tb=g.tw-1,fb=g.node.t=="f",hp=Math.max(1,Math.round((HB+f*HF+(fb?HX:boss?HM:0))*(1+HT*tb)*(1-Math.min(.6,ut("ehp"))))),cat=g.node.c!=null?g.node.c:CF[f%5],nm=fb?FB[cat]:ENC[cat][Math.min(4,f>>1)];
  delete g.sh.e;g.out=0;g.rd=0;g.bu=0;g.fu=0;g.st=0;g.ls=g.note=null;const full=boss?Math.round((fb?LF:LM)*(1+HT*tb)):0;g.lim=boss?Math.min(full,fb?CAPF:CAPB):0; // fury = how much the old, longer limit is squeezed
  const dk=eDeck(cat,f,boss,fb,tb);const nu=fb&&g.endless?Math.min(7,g.tw-3):0;let hv=0; // only ENDLESS final bosses carry Unique cards: 1 in the first endless tower, one more per tower (max 7)
  while(hv<nu&&dk.slice(0,7).some(c=>CARDS[c][2]!=6)){const j=rnd(0,6);if(CARDS[dk[j]][2]!=6){dk[j]=uqOf(cat)[rnd(0,3)];hv++;}}
  const sp=boss&&!fb&&g.endless&&g.tw-3>=5?[SP[rnd(0,SP.length-1)]]:fb&&g.tw>=2?[0,1,2].slice(0,g.tw>=8?3:g.tw>=6?2:1).map(k=>SP[((g.tw-2)*3+k*3)%SP.length]):[];
- const en=g.endless&&!g.mode?g.tw-3:0,gear=(g.xu||[]).filter(i=>!FORGE.includes(i)).concat(...FORGE.map(i=>Array(en).fill(i))); // one of each per endless tower so far
+ if(fb&&g.endless&&!g.mode&&g.tw-3>5)sp.push(OP[rnd(0,4)]);
+  const en=g.endless&&!g.mode?g.tw-3:0,gear=(g.xu||[]).filter(i=>!FORGE.includes(i)).concat(...FORGE.map(i=>Array(en).fill(i))); // one of each per endless tower so far
  g.e={n:TP[Math.min(tb,2)]+nm[0],em:nm[1],cat,tb,un:g.tw-1,xu:gear,uc:g.tw>=2?CARDS.find(c=>c[4]==4&&c[5]["cat"+cat]>0):null,hp:boss?Math.round(hp*BHP):hp,mx:boss?Math.round(hp*BHP):hp,boss,sp,guard:fb&&g.endless&&!g.mode?{on:0,n:g.tw-3}:null,fury:boss?Math.min(FURYMAX,1+(full/g.lim-1)*FURYK):1,key:nm[0],deck:dk};if(sp.length)say("⚠️ "+sp.map(k=>SPD[k][0]+": "+SPD[k][1]).join(" "));}
+const EW=[0,0,65,27,8],SPW={pierce:"30% of each hit goes through your block. With no block left, it hits 15% harder.",absorb:"30% of the damage it deals becomes its shield.",disable:"Disables one more of your Utility cards every 3 turns.",mirror:"Reflects 18% of the damage you deal.",doom:"Every 4th turn you lose 9% of max HP."};
+function elite(){enemy(false);const e=g.e,L=OP.filter(k=>k!="disable"||g.deck.some(m=>isU(m.i)));e.elite=1;e.hp=e.mx=Math.round(e.mx*1.35);e.n="Elite "+e.n;e.sp=[L[rnd(0,L.length-1)]];
+ const d=document.createElement("div");d.className="evo elite";d.innerHTML="<i>"+e.em+'</i><h2>ELITE</h2><b class="opg">'+SPD[e.sp[0]][0]+"</b><p>"+SPW[e.sp[0]]+"</p>";document.body.appendChild(d);d.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.85},{opacity:0}],{duration:2200,fill:"both"}).onfinish=()=>d.remove();
+ if(!calm())d.firstChild.animate([{scale:"3",opacity:0},{scale:"1",opacity:1,offset:.3},{scale:"1.1"}],{duration:900,fill:"both"});}
+// story rooms: [icon, title, text, choices: [label, allowed, result]]
+const card=w=>{const i=draw(g.fl,1,w)[0];g.deck.push({i,u:0});return "You gain "+CARDS[i][1]+" "+CARDS[i][0]+" ("+RA[CARDS[i][2]]+").";};
+const STORY=[["🩸","The cursed altar","A black stone hums. It wants some of your life.",[["Give 15 max HP: upgrade a card twice",()=>g.mx>40&&g.deck.some(m=>!isU(m.i)&&canUp(m)),()=>{g.mx-=15;g.hp=Math.min(g.hp,g.mx);g.ev.pick=1;return"";}]]],
+["🛡️","The wounded knight","A knight slumps against the wall, clutching his pack.",[["Help him: pay 30 🪙 for a Rare or better card",()=>g.gold>=30,()=>{g.gold-=30;return card(EW);}],["Rob him: +35 🪙, but lose 15 HP",()=>g.hp>15,()=>{g.hp-=15;g.gold+=35;return"He fights back before you get away with 35 🪙.";}]]],
+["⛲","The glowing spring","The water shines an odd shade of blue.",[["Drink: pay 20 🪙, heal 40 HP",()=>g.gold>=20&&g.hp<g.mx,()=>{g.gold-=20;g.hp=Math.min(g.mx,g.hp+40);return"Warmth spreads through you.";}],["Bathe: +10 max HP, but lose 12 HP",()=>g.hp>12,()=>{g.mx+=10;g.hp-=12;return"It stings, and you come out tougher.";}]]],
+["🎲","The devil’s dice","A grinning imp offers you one throw.",[["Throw: 50% an Epic or better, 50% lose 25 HP",()=>g.hp>25,()=>{if(Math.random()<.5)return card(EL);g.hp-=25;return"Snake eyes. You lose 25 HP.";}]]]];
+function storyPick(j){const v=g.ev,c=g.phase=="story"&&STORY[v.s][3][j];if(!c||v.pick||v.out||!c[1]())return;v.out=c[2]();R();if(v.out)burst(innerWidth/2,innerHeight*.4,UPC,26,240,60,10,22);}
+function altar(j){const m=g.deck[j],v=g.ev;if(g.phase!="story"||!v.pick||!m||!canUp(m))return;m.u+=2;v.pick=0;v.out=CARDS[m.i][0]+" drinks the light and rises to +"+m.u+".";R();burst(innerWidth/2,innerHeight*.4,UPC,40,300,40,10,26);}
+function storyHtml(){const v=g.ev,S=STORY[v.s];return '<div class="card story"><div class="big">'+S[0]+"</div><h2>"+S[1]+"</h2><p>"+S[2]+"</p>"+(v.out?'<p class="res">'+v.out+'</p><button class="go" onclick="toMap()">Continue →</button>':v.pick?"<p>Choose a card for the altar.</p>":S[3].map((c,j)=>'<button class="b" '+(c[1]()?"":"disabled ")+'onclick="storyPick('+j+')">'+c[0]+"</button>").join("")+'<button class="b" onclick="toMap()">Walk away</button>')+"</div>"+(v.pick?'<div class="grid">'+g.deck.map((m,j)=>!isU(m.i)&&canUp(m)?cardBtn(m,"altar("+j+")"):"").join("")+"</div>":"");}
+// class sets: hold 6 cards of one class (tower only)
+const SETS={0:"Block 1 extra hit every fight.",1:"Each win in a streak adds +2 damage.",2:"See the enemy card every 3rd turn.",5:"Survive one killing blow each tower.",6:"Every 3rd win deals +8 damage."};
+const cnt=c=>g.deck.filter(m=>CARDS[m.i][4]==c&&!isU(m.i)).length,has=c=>!g.mode&&cnt(c)>=6,pb=()=>ut("block")+(has(0)?1:0);
+function sets(){if(g.mode)return"";g.su=g.su||{};return '<div class="sets">'+CF.filter(c=>cnt(c)>=3).map(c=>{const on=cnt(c)>=6;if(on&&!g.su[c]){g.su[c]=1;setTimeout(()=>toast(CATS[c][1],CATS[c][0]+" set!",SETS[c]),0);}return '<span class="'+(on?"on":"")+'" title="'+SETS[c]+'">'+CATS[c][1]+" "+(on?SETS[c]:CATS[c][0]+" "+cnt(c)+"/6")+"</span>";}).join("")+"</div>";}
 function go(id){const n=g.map.flat().find(x=>x.id==id);if(g.phase!="map"||!n||!(g.pos?g.pos.to:g.map[0]).includes(n))return;
  g.pos=n;g.path.push(n);g.fl=n.L;g.node=n;noteBest();g.nodes=(g.nodes||0)+1;const t=n.t;
  if(t=="n"||t=="b"||t=="f"){enemy(t!="n");g.phase="roll";roll();return;}
+ else if(t=="x"){elite();g.phase="roll";roll();return;}
+ else if(t=="e"){g.ev={s:rnd(0,STORY.length-1)};g.phase="story";}
  else if(t=="r")g.phase="rest";
- else if(t=="s"){g.phase="shop";g.dn=0;g.dm=0;g.stock=draw(g.fl,8,shopOdds(),SU).map(c=>({c,p:rnd(PR[CARDS[c][2]][0],PR[CARDS[c][2]][1])}));}
+ else if(t=="s"){g.phase="shop";g.dn=0;g.dm=0;g.stock=draw(g.fl,8,shopOdds(),SU*thin()).map(c=>({c,p:rnd(PR[CARDS[c][2]][0],PR[CARDS[c][2]][1])}));}
  else{g.phase="risk";g.lk=null;}
  R();}
 function take(i){const c=g.opts[i];g.deck.push({i:c,u:0});
@@ -672,7 +707,7 @@ function roll(){if(g.phase!="roll")return;g.ru=0;g.landAt=0;g.phase="rolling";R(
   const r=rnd(1,6);g.die=r;if(r==6){SV.q.six=(SV.q.six||0)+1;sav();}g.att=r>3&&!g.curse?"you":"bot";g.phase="rolled";say("🎲 Rolled a "+r+": "+(g.att=="you"?"you pick the first attribute!":"bot picks first!"));R();sparks(32,160);
   setTimeout(()=>{if(g===gg&&g.phase=="rolled")turn();},2200);};
  setTimeout(step,100);}
-function turn(){if(g.curse)g.att="bot";g.peek=g.wy=g.fox=g.flipped=0;g.hold=null;if(g.e.slow>0)g.e.slow--;g.deck=g.deck.filter(c=>c.loan!==0||!g.e.deck.push(c.i));if(!g.deck.some(m=>!isU(m.i))){g.deck.push({i:WK[0],u:0});say("🥄 You have no cards, so a Rusty Spoon appears!");}{const bc=g.deck.filter(m=>!isU(m.i));g.my=bc[rnd(0,bc.length-1)];}g.ec=g.e.deck[rnd(0,g.e.deck.length-1)];g.k=null;g.out=0;g.res=null;g.bseen=0;
+function turn(){if((g.e.sp||[]).includes("disable")){const U=g.deck.filter(m=>isU(m.i));while(U.filter(m=>m.off).length<Math.floor((g.rd+1-(g.e.ds||0))/(g.e.elite?3:2))){const L=U.filter(m=>!m.off);if(!L.length)break;const m=L[rnd(0,L.length-1)];m.off=1;say("⛔ "+CARDS[m.i][0]+" is disabled!");opFx(["disable"],CARDS[m.i][0]);}}if(g.curse)g.att="bot";g.peek=g.wy=g.fox=g.flipped=0;if(has(2)&&(g.rd+1)%3==0)g.peek=1;g.hold=null;if(g.e.slow>0)g.e.slow--;g.deck=g.deck.filter(c=>c.loan!==0||!g.e.deck.push(c.i));if(!g.deck.some(m=>!isU(m.i))){g.deck.push({i:WK[0],u:0});say("🥄 You have no cards, so a Rusty Spoon appears!");}{const bc=g.deck.filter(m=>!isU(m.i));g.my=bc[rnd(0,bc.length-1)];}g.ec=g.e.deck[rnd(0,g.e.deck.length-1)];g.k=null;g.out=0;g.res=null;g.bseen=0;
  if(g.att=="you"){g.phase="pick";tell();R();}else{const s=ev(g.ec);let k=0;[1,2].forEach(i=>{if(s[i]>s[k])k=i;});g.k=k;g.bseen=1;g.phase="botpick";say("👾 "+g.e.n+" chose "+ST[k]+" ("+s[k]+")!");tell();R();if(!g.note)botWait();}}
 const WHEN={peek:"on your own pick turn",heal:"on any pick turn while you’re missing HP",undo:"on a pick turn after you take damage, or when a blow would end your run"};
 function tell(){if(!abOk()||g.told==g.tw)return;g.told=g.tw;const c=CM[g.pets.find(x=>abOk(x))];g.note="<b>"+c[1]+" "+c[0]+' is ready</b><p class="m">'+c[4]+" Usable "+(WHEN[c[3]]||"on any pick turn, before the clash")+", once per "+(c[2]==6?"tower":"run")+". Tap “Use ability” under your health ring now, or OK to carry on.</p>";}
@@ -680,33 +715,38 @@ function botWait(){const gg=g,tk=g.tk=(g.tk||0)+1;setTimeout(()=>{if(g===gg&&g.t
 function okNote(){if(!g||!g.note)return;g.note=null;R();if(g.phase=="botpick")botWait();}
 function pick(k){if(g.phase!="pick"||g.note)return;resolve(k);R();}
 function botPick(){if(!g||g.phase!="botpick")return;resolve(g.k);R();}
-function resolve(k){const before={y:g.hp,e:g.e.hp,ov:g.ov,log:g.log.slice()};let m=bsv(g.my)[k],lh=0;const t=ev(g.ec)[k],e=g.e,sp=e.sp||[],ps=g.st||0;g.deck.forEach(c=>{if(c.loan)c.loan--;});if(g.am=="ten"||g.am=="five"){const bn=g.amv;m+=bn;g.am="";g.wy=bn;}if(g.fox){m+=g.fox;g.wy=(g.wy||0)+g.fox;g.fox=0;}const dr=m<t&&g.am=="draw";if(dr)g.am="";g.k=k;g.rd=(g.rd||0)+1;let r,dd=0;if(m<t&&!dr)g.st=0; // only a loss resets the streak, a draw does not
- if(m>t){g.st=(g.st||0)+1;const sb=ut("streak")*(g.st-1);dd=m-t+ut("dmg")+sb+ut("vs"+e.cat);let x=sb?" 🔥 Streak x"+g.st+" (+"+sb+").":"";
+function resolve(k){const before={y:g.hp,e:g.e.hp,es:g.e.sh||0,ov:g.ov,log:g.log.slice()};let m=bsv(g.my)[k],lh=0;const t=ev(g.ec)[k],e=g.e,sp=e.sp||[],ps=g.st||0;g.deck.forEach(c=>{if(c.loan)c.loan--;});if(g.am=="ten"||g.am=="five"){const bn=g.amv;m+=bn;g.am="";g.wy=bn;}if(g.fox){m+=g.fox;g.wy=(g.wy||0)+g.fox;g.fox=0;}const dr=m<t&&g.am=="draw";if(dr)g.am="";g.k=k;g.rd=(g.rd||0)+1;let r,dd=0,blk=0,opl=[],wk=e.elite?.6:1;if(m<t&&!dr)g.st=0; // only a loss resets the streak, a draw does not
+ if(m>t){g.st=(g.st||0)+1;const sb=(ut("streak")+(has(1)?2:0))*(g.st-1);dd=m-t+ut("dmg")+sb+ut("vs"+e.cat);let x=sb?" 🔥 Streak x"+g.st+" (+"+sb+").":"";
+  if(has(6)&&(g.ew=(g.ew||0)+1)%3==0){dd+=8;x+=" 🌋 Elemental set: +8.";}
   if(e.fury>1){const fx=Math.round((Math.max(0,m-(g.wy||0)-t)+ut("dmg")+sb+ut("vs"+e.cat))*(e.fury-1));if(fx){dd+=fx;x+=" ⚡ Boss fury +"+fx+".";}} // a pet’s stat bonus is not multiplied
   if(ut("first")&&!g.fu){g.fu=1;dd*=1+ut("first");x+=" Ambush: double damage!";}
   if(rl("heart")&&!g.ru&&g.hp<g.mx*HTH[g.rl.lv-1]){g.ru=1;dd=Math.round(dd*HEART[g.rl.lv-1]);x+=" 🐉 Dragon Heart: ×"+HEART[g.rl.lv-1]+"!";}
   if(g.am=="fang"){dd+=g.amv;g.am="";x+=" Wolf Pup: +"+g.amv+"!";}
   if(sp.includes("plated")){dd=Math.max(1,dd-3);x+=" Its plating soaks 3.";}
   if(g.am=="ox"){dd+=g.amv;g.am="";x+=" Thunder Ox: +"+g.amv+"!";}if(g.am=="double"){dd=Math.round(dd*g.amv);g.am="";x+=" Ember Whelp: ×"+g.amv+" damage!";}
-  if(e.guard){const G=e.guard,cap=Math.ceil(e.mx*GUARD);if(G.on){dd=Math.max(1,dd-G.n);x+=" 🛡️ Guard Plates −"+G.n+".";}else if(dd>cap){dd=cap;G.on=1;before.guard=G.n;x+=" 🛡️ Boss Guard triggers: the hit is cut to "+cap+" and it gains "+G.n+" Guard Plate"+(G.n>1?"s":"")+".";}}
-  if(eut("block")>(e.bk||0)){e.bk=(e.bk||0)+1;dd=0;x+=" 🔰 It blocks your hit!";}else if(eut("armor"))dd=Math.max(1,dd-eut("armor"));
-  e.hp=Math.max(0,e.hp-dd);const sl=Math.min(ut("steal"),g.mx-g.hp);g.hp+=sl;
+  const eb=eut("block")>(e.bk||0);if(e.guard&&!eb){const G=e.guard,cap=Math.ceil(e.mx*GUARD);if(G.on){dd=Math.max(1,dd-G.n);x+=" 🛡️ Guard Plates −"+G.n+".";}else if(dd>cap){dd=cap;G.on=1;before.guard=G.n;x+=" 🛡️ Boss Guard triggers: the hit is cut to "+cap+" and it gains "+G.n+" Guard Plate"+(G.n>1?"s":"")+".";}}
+  if(eb){e.bk=(e.bk||0)+1;dd=0;blk=1;x+=" 🔰 It blocks your hit!";}else if(eut("armor"))dd=Math.max(1,dd-eut("armor"));
+  const soak=Math.min(e.sh||0,dd);if(soak){e.sh-=soak;x+=" 🫧 Its shield soaks "+soak+".";}e.hp=Math.max(0,e.hp-dd+soak);if(sp.includes("mirror")&&dd>soak){const z=Math.ceil((dd-soak)*.3*wk);g.hp=Math.max(1,g.hp-z);x+=" 🪞 Mirror Hide: you take "+z+".";opl.push("mirror");}const sl=Math.min(ut("steal"),g.mx-g.hp);g.hp+=sl;
   if(sp.includes("thorn")){g.hp=Math.max(1,g.hp-3);x+=" Spiked hide: you take 3.";}
   if(eut("thorns")){g.hp=Math.max(1,g.hp-eut("thorns"));x+=" Its thorns hit you for "+eut("thorns")+".";}
   r="💥 "+ST[k]+" "+m+" vs "+t+": "+e.n+" takes "+dd+" damage."+x+(sl?" You heal "+sl+" HP.":"");}
  else if(m<t&&!dr){const ar=ut("armor"),th=ut("thorns"),en=sp.includes("enrage")&&e.hp<e.mx*.5;let bd=(t-m)*(en?2:1)+eut("dmg")+(sp.includes("venom")?2:0);if(eut("first")&&!e.fu){e.fu=1;bd*=1+eut("first");}if(sp.includes("crit")&&g.rd%4==0)bd*=2;dd=ar?Math.max(1,bd-ar):bd;
-  if((g.bu||0)<ut("block")){g.bu=(g.bu||0)+1;dd=0;r="🔰 "+ST[k]+" "+m+" vs "+t+": blocked! You take no damage.";}
-  else{if(g.am=="shell"||g.am=="boar"){dd=Math.max(1,dd-g.amv);g.am="";}const h0=g.hp,ab=Math.min(g.ov||0,dd);g.ov=(g.ov||0)-ab;g.hp=Math.max(0,g.hp-(dd-ab));if(th)e.hp=Math.max(0,e.hp-th);let y=en?" Enraged: double damage!":"";if(sp.includes("leech")&&e.hp>0){lh=Math.min(4,e.mx-e.hp);e.hp+=lh;y+=" It heals "+lh+".";}if(eut("steal")&&e.hp>0){const h2=Math.min(eut("steal"),e.mx-e.hp);e.hp+=h2;lh+=h2;}g.ls={d:h0-g.hp,o:ab,h:lh,st:ps};r="🩸 "+ST[k]+" "+m+" vs "+t+": you take "+dd+" damage."+(ab?" 🛡️ Your shield absorbs "+ab+".":"")+y+(th?" Thorns hit back for "+th+".":"");}}
+  const pc=sp.includes("pierce");let pn="";if(pc){if((g.bu||0)<pb()){g.bu=(g.bu||0)+1;dd=Math.ceil(dd*.5*wk);pn=" 🗡️ Penetration goes through your block.";}else{dd=Math.ceil(dd*(1+.25*wk));pn=" 🗡️ Penetration: it hits harder.";}opl.push("pierce");}
+  if(!pc&&(g.bu||0)<pb()){g.bu=(g.bu||0)+1;dd=0;blk=1;r="🔰 "+ST[k]+" "+m+" vs "+t+": blocked! You take no damage.";}
+  else{if(g.am=="shell"||g.am=="boar"){dd=Math.max(1,dd-g.amv);g.am="";}const h0=g.hp,ab=Math.min(g.ov||0,dd);g.ov=(g.ov||0)-ab;g.hp=Math.max(0,g.hp-(dd-ab));if(th)e.hp=Math.max(0,e.hp-th);if(sp.includes("absorb")&&e.hp>0){e.sh=(e.sh||0)+Math.ceil(dd*.5*wk);opl.push("absorb");}let y=en?" Enraged: double damage!":"";if(sp.includes("leech")&&e.hp>0){lh=Math.min(4,e.mx-e.hp);e.hp+=lh;y+=" It heals "+lh+".";}if(eut("steal")&&e.hp>0){const h2=Math.min(eut("steal"),e.mx-e.hp);e.hp+=h2;lh+=h2;}g.ls={d:h0-g.hp,o:ab,h:lh,st:ps};r="🩸 "+ST[k]+" "+m+" vs "+t+": you take "+dd+" damage."+(ab?" 🛡️ Your shield absorbs "+ab+".":"")+y+(th?" Thorns hit back for "+th+".":"")+pn;}}
  else r=dr?"🐈‍⬛ Night Cat turns the loss into a draw and scratches for "+(dd=g.amv)+"."+((e.hp=Math.max(0,e.hp-dd)),""):"🤝 "+ST[k]+" "+m+" vs "+t+": tie, no damage.";
  if(m<=t&&t-m<=2&&rl("fist")){const fd=FIST[g.rl.lv-1];e.hp=Math.max(0,e.hp-fd);if(m==t){dd=fd;r="🤜 "+ST[k]+" "+m+" vs "+t+": Colossus Fist hits for "+fd+"!";}else r+=" 🤜 Colossus Fist still lands "+fd+"!";}
- if(g.bleed){g.hp=Math.max(0,g.hp-3);r+=" 🩸 You bleed 3.";}if(sp.includes("regen")&&e.hp>0){e.hp=Math.min(e.mx,e.hp+Math.ceil(e.mx*.02));r+=" It regenerates.";}say(r);track("turn");if(m>t){track("win");track("dmg",dd);}g.res={w:m>t||(dd&&(m==t||dr))?"you":m<t&&!dr?"bot":"tie",d:dd};g.phase="reveal";const gg=g;
- g.hold=null;if(g.res.w!="tie"&&g.res.d){const mine=g.res.w=="you";before.plan=planStrike(mine,g.res.d,mine?g.e.hp<=0:g.hp<=0,mine?wCur("av")[0]:"f"+g.e.cat);g.hold=before;}
+ if(sp.includes("doom")&&g.rd%4==0&&e.hp>0){const z=Math.ceil(g.mx*.15*wk);g.hp=Math.max(0,g.hp-z);r+=" ⏰ Doom Clock: you lose "+z+".";opl.push("doom");}
+ if(g.bleed){g.hp=Math.max(0,g.hp-3);r+=" 🩸 You bleed 3.";}if(sp.includes("regen")&&e.hp>0){e.hp=Math.min(e.mx,e.hp+Math.ceil(e.mx*.02));r+=" It regenerates.";}if(g.hp==0&&has(5)&&g.ud!=g.tw){g.ud=g.tw;g.hp=1;r+=" ☠️ Undead set: you cling on with 1 HP.";}
+ say(r);track("turn");if(m>t){track("win");track("dmg",dd);}g.res={w:m>t||(dd&&(m==t||dr))?"you":m<t&&!dr?"bot":"tie",d:dd,b:blk};g.phase="reveal";const gg=g;
+ g.hold=null;if(g.res.w!="tie"&&(g.res.d||blk)){const mine=g.res.w=="you";before.plan=planStrike(mine,blk?8:g.res.d,!blk&&(mine?g.e.hp<=0:g.hp<=0),mine?wCur("av")[0]:"f"+g.e.cat);if(blk){before.plan.block=1;before.plan.left=mine?eut("block")-e.bk:pb()-g.bu;}g.hold=before;}
+ if(opl.length)setTimeout(()=>{if(g===gg)opFx(opl);},g.hold?450+g.hold.plan.at:100);
  setTimeout(()=>{if(g!==gg||g.phase!="reveal")return;g.out=1;R();setTimeout(()=>{if(g===gg&&g.phase=="reveal")next();},350);},g.hold?450+g.hold.plan.at+1700+(g.hold.guard?1900:0):2300);}
 function next(){if(g.phase!="reveal"||g.ang)return;g.hold=null;const q=[]; // q = revivals to animate before the fight carries on
  const foeRv=()=>{const e=g.e;if(e.hp<=0&&!e.rv&&eut("revive")){e.rv=1;e.hp=Math.round(e.mx*Math.min(1,eut("revive")));say("😇 "+e.n+" revives with "+e.hp+" HP!");q.push({foe:1,who:e.n,src:"Guardian Angel",hp:e.hp});}};
  foeRv();
  if(cr("phoenix")&&(g.hp==0||(g.lim&&g.rd>=g.lim&&g.e.hp>0))){phoenix();q.push({who:"You",src:"Sun Phoenix",hp:g.hp,fire:1});foeRv();}
- if(g.hp==0){const ri=g.deck.findIndex(m=>fxo(m).revive);if(ri>=0){const m=g.deck.splice(ri,1)[0],h=Math.max(1,Math.round(g.mx*fxo(m).revive));g.hp=h;say("✨ "+CARDS[m.i][0]+" revived you with "+h+" HP!");q.push({who:"You",src:CARDS[m.i][0],hp:h});}}
+ if(g.hp==0){const ri=g.deck.findIndex(m=>!m.off&&fxo(m).revive);if(ri>=0){const m=g.deck.splice(ri,1)[0],h=Math.max(1,Math.round(g.mx*fxo(m).revive));g.hp=h;say("✨ "+CARDS[m.i][0]+" revived you with "+h+" HP!");q.push({who:"You",src:CARDS[m.i][0],hp:h});}}
  if(g.hp==0&&g.rev&&g.rev.length){const h=Math.max(1,Math.round(g.mx*g.rev.shift()));g.hp=h;say("🔥 Your passive revived you with "+h+" HP!");q.push({who:"You",src:"Passive revival",hp:h});}
  if(q.length){g.ang=1;const gg=g;angelFx(q,()=>{if(g===gg){g.ang=0;after();}});return;}
  after();}
@@ -721,16 +761,16 @@ function angelFx(q,done){const a=q.shift();if(!a){done();return;}const gg=g,stil
  setTimeout(()=>{d.remove();if(g===gg)angelFx(q,done);},still?1400:2700);}
 function after(){
  if(g.hp==0&&cr("undo")&&g.ls){g.phase="fall";R();return;}
- if(g.e.hp==0){track("foe");if(g.e.boss)track("big");}
+ if(g.e.hp==0){track("foe");g.deck.forEach(m=>delete m.off);if(g.e.boss)track("big");}
  if(g.mode&&(g.hp==0||g.e.hp==0||(g.lim&&g.rd>=g.lim))){modeEnd(g.hp>0&&g.e.hp==0);return;}
  if(g.hp==0)dead();
  else if(g.e.hp==0){const e=g.e,gd=Math.round((g.node.t=="f"?rnd(30,45):e.boss?rnd(55,80):rnd(10,18))*(1+ut("gold")));g.gold+=gd;gotE(e.key);if(e.boss)g.bosses=(g.bosses||0)+1;if(e.sp&&e.sp.length){SV.ab[e.key]=[...new Set((SV.ab[e.key]||[]).concat(e.sp))];sav();}
   if(g.node.t=="f"){say("🏆 "+e.n+" defeated! +"+gd+" 🪙");g.phase="treward";g.opts=draw(g.fl,3,EL,ucp());}
   else{if(g.node.t=="b"&&g.mtw!=g.tw&&Math.random()<.5){g.mtw=g.tw;g.mq=1;}
-   const hl=Math.min(24+ut("heal"),g.mx-g.hp);g.hp+=hl;say("🏆 "+e.n+" defeated! +"+gd+" 🪙 and healed "+hl+" HP.");g.phase="reward";g.opts=draw(g.fl,3,rw(e.boss?OB:OA,e.boss?OBE:OAE),ucp());}
+   const hl=Math.min(24+ut("heal"),g.mx-g.hp);g.hp+=hl;say("🏆 "+e.n+" defeated! +"+gd+" 🪙 and healed "+hl+" HP.");g.phase="reward";g.opts=draw(g.fl,3,rw(e.boss?OB:OA,e.boss?OBE:OAE),ucp());if(g.node.t=="x"){g.opts=draw(g.fl,3,EW);g.gold+=20;say("👿 Elite spoils: Rare or better, +20 🪙.");}}
   g.deck=g.deck.filter(c=>!c.loan);if(g.endless&&g.node.t!="n"&&Math.random()<.01)mythic();}
  else if(g.lim&&g.rd>=g.lim){say("⏳ Out of time! "+g.e.n+" survived all "+g.lim+" rounds.");dead();}
- else{g.att=g.att=="you"?"bot":"you";turn();return;}
+ else{g.att=g.att=="you"?"bot":"you";evolve();turn();return;}
  R();}
 const odds=t=>{const p=(t||WT(g.fl)).map(Math.round);p[p.indexOf(Math.max(...p))]+=100-p.reduce((a,b)=>a+b);return '<p class="m">Drop odds: '+RA.slice(0,5).map((n,i)=>'<span style="color:'+RC[i]+'">'+n+" "+p[i]+"%</span>").join(" · ")+"</p>";};
 function fcard(n,em,r,s,k,mode,lb,ct,cp){const h=mode=="hide",rcl=h?cbk()[1]:r<0?"#6b7285":RC[r];
@@ -748,9 +788,9 @@ function arena(play){const e=g.e,p=g.phase,rv=p=="reveal",mi=play?g.my:null,c=mi
  mine=c?sl(fcard(c[0]+(mi.u?" +"+mi.u:""),c[1],c[2],bsv(mi).map((v,j)=>v+(g.wy&&rv&&j==g.k?g.wy:0)),g.k,p=="pick"?"pick":"","",c[4]),(rv&&g.out?" out":an)+(r?r.w=="bot"?" hurt":r.w=="you"?" won":"":"")):sl(fcard("","",0,[],null,"hide","Your card"),""),
  en=ec?sl(fcard(ec[0],ec[1],ec[2],ev(g.ec),g.k,"","",ec[4]),(g.out?" out":rv&&(g.bseen||g.flipped)?"":" flip")+(r?r.w=="you"?" hurt":r.w=="bot"?" won":"":"")):sl(fcard("","",0,[],null,"hide","Enemy card"),an);
  const fr=(key,v,m,o,face)=>{const f=g.sh[key]==null?v:g.sh[key];g.sh[key]=v;return '<div class="ring'+(o>0?" sh":"")+'" style="--p:'+100*f/m+(o>0?";--s:"+Math.min(100,100*o/m):"")+'" data-to="'+100*v/m+'"><span>'+face+'</span></div><em class="hpt">'+v+" / "+m+(o>0?" 🛡️"+o:"")+"</em>";},skills=cmpUI()+relicUI();
- return '<div class="arena"><div class="side'+(r&&r.w=="bot"?" hurt":"")+'" style="grid-area:p">'+dm("bot")+fr("y",hv?hv.y:g.hp,g.mx,hv?hv.ov:g.ov,'<i class="bav">'+avE()+"</i>")+"<b>You</b></div>"
+ return '<div class="arena"><div class="side'+(r&&r.w=="bot"&&!r.b?" hurt":"")+'" style="grid-area:p">'+dm("bot")+fr("y",hv?hv.y:g.hp,g.mx,hv?hv.ov:g.ov,'<i class="bav">'+avE()+"</i>")+"<b>You</b></div>"
  +'<div style="grid-area:c">'+mine+'</div><div style="grid-area:e">'+en+"</div>"
- +'<div class="side'+(r&&r.w=="you"?" hurt":"")+'" style="grid-area:n">'+dm("you")+fr("e",hv?hv.e:e.hp,e.mx,0,'<i class="pt">'+e.em+"</i>")+"<b>"+(e.boss?"👑 ":"")+e.n+"</b><small>"+CATS[e.cat][1]+" "+CATS[e.cat][0]+"</small></div>"
+ +'<div class="side'+(r&&r.w=="you"&&!r.b?" hurt":"")+'" style="grid-area:n">'+dm("you")+fr("e",hv?hv.e:e.hp,e.mx,hv?hv.es:e.sh||0,'<i class="pt">'+e.em+"</i>")+"<b>"+(e.boss?"👑 ":"")+e.n+"</b><small>"+CATS[e.cat][1]+" "+CATS[e.cat][0]+"</small></div>"
  +(skills?'<div class="skills">'+skills+"</div>":"")+kit(e)+"</div>";}
 document.addEventListener("click",e=>{const l=document.getElementById("lg");if(l&&l.classList.contains("on")&&!l.contains(e.target)&&!e.target.closest(".mi"))l.classList.remove("on");});const legend=()=>{const D={n:"Fight an enemy for gold and a card.",b:"Big battle: tougher enemy, more gold, better cards.",r:"Heal HP or upgrade a card.",s:"Buy cards or destroy cards with gold.",k:"Try your luck for a card or HP.",f:"Defeat it to clear the tower."};return '<button class="mi" aria-label="What the icons mean" onclick="document.getElementById(\'lg\').classList.toggle(\'on\')">ℹ️</button><div id="lg" class="lg" onclick="this.classList.remove(\'on\')"><b>Map icons</b>'+Object.keys(NT).map(k=>'<div class="lr"><span>'+NT[k][0]+'</span><div><b>'+NT[k][1]+'</b><br>'+D[k]+'</div></div>').join("")+'<small>Tap anywhere to close</small></div>';};function mapHtml(){const Y=n=>(LY-1-n.L)*76+40,av=g.pos?g.pos.to:g.map[0],fog=g.endless&&g.tw-3>=FOG,seen=g.seen||new Set(),vis=new Set();
  if(fog){let fr=av.slice();fr.forEach(n=>vis.add(n));for(let d=1;d<1+ut("sight");d++){const nx=[];fr.forEach(n=>n.to.forEach(c=>{vis.add(c);nx.push(c);}));fr=nx;}g.path.forEach(n=>vis.add(n));g.map[LY-1].forEach(n=>vis.add(n));} // fog: you only see the stages you can choose next (and the final boss)
@@ -759,8 +799,8 @@ document.addEventListener("click",e=>{const l=document.getElementById("lg");if(l
   if(!show(n)){cl+='<i class="cloud" style="left:'+n.x*100+'%;top:'+Y(n)+'px;animation-delay:-'+(n.L*1.7+n.x*5).toFixed(1)+'s"></i>';return;}
   n.to.forEach(c=>{if(!show(c))return;const on=g.path.includes(n)&&g.path.includes(c),nx=g.pos===n&&av.includes(c);
    ln+='<line x1="'+n.x*100+'%" y1="'+Y(n)+'" x2="'+c.x*100+'%" y2="'+Y(c)+'" stroke="'+(on?"var(--sok)":nx?"#fff":"#6b7488")+'" stroke-width="'+(on||nx?3:1.5)+'"'+(on?"":nx?"":' stroke-dasharray="3 6"')+"/>";});
-  const a=av.includes(n),t=NT[n.t],fc="nbf".includes(n.t);mk+='<circle cx="'+n.x*100+'%" cy="'+Y(n)+'" r="'+((g.pos===n?26:21)-1)+'" fill="#000"/>'; // path lines end at every stage's outer circle
-  bt+='<button class="nd'+(a?" av":g.pos===n?" cur":g.path.includes(n)?" vis":"")+(fog&&!seen.has(n)?" nw":"")+'" style="left:'+n.x*100+"%;top:"+Y(n)+"px;--nc:"+t[2]+'" '+(a?"onclick=\"go('"+n.id+"')\"":"disabled")+' aria-label="'+t[1]+(fc?" ("+CATS[n.c][0]+")":"")+(a?" - you can choose this":"")+'">'+t[0]+(fc?'<i class="nc">'+CATS[n.c][1]+"</i>":"")+"</button>";}));
+  const a=av.includes(n),t=NT[n.t],fc="nbfx".includes(n.t);mk+='<circle cx="'+n.x*100+'%" cy="'+Y(n)+'" r="'+((g.pos===n?26:21)-1)+'" fill="#000"/>'; // path lines end at every stage's outer circle
+  bt+='<button class="nd nt-'+n.t+(a?" av":g.pos===n?" cur":g.path.includes(n)?" vis":"")+(fog&&!seen.has(n)?" nw":"")+'" style="left:'+n.x*100+"%;top:"+Y(n)+"px;--nc:"+t[2]+'" '+(a?"onclick=\"go('"+n.id+"')\"":"disabled")+' aria-label="'+t[1]+(fc?" ("+CATS[n.c][0]+")":"")+(a?" - you can choose this":"")+'">'+t[0]+(fc?'<i class="nc">'+CATS[n.c][1]+"</i>":"")+"</button>";}));
  if(fog)g.seen=vis;
  return '<div class="map'+(fog?" fogged":"")+'" style="height:'+(LY*76+4)+'px"><svg><defs><mask id="gp" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>'+mk+'</mask></defs><g mask="url(#gp)">'+ln+"</g></svg>"+cl+bt+legend()+"</div>";}
 function popHtml(){const rk=r=>r==5?-1:r==7?3.5:r==8?-.5:r;return '<div class="ov" onclick="if(event.target==this)inv()"><div class="pn" role="dialog" aria-modal="true" aria-label="Inventory"><div class="top"><h2 style="margin:0">🎒 Inventory ('+g.deck.length+')</h2><button class="b xb" onclick="inv()">Close ✕</button></div><div class="grid" style="margin-top:12px">'+[...g.deck].sort((a,b)=>rk(CARDS[b.i][2])-rk(CARDS[a.i][2])).map(m=>"<div>"+mfc(m)+"</div>").join("")+"</div></div></div>";}
@@ -1310,14 +1350,26 @@ function planStrike(mine,d,kill,id){let tier=d>=45?4:d>=20?3:d>=8?2:1;if(kill)ti
 const fxMid=n=>{const r=n.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2};};
 function fxShade(css,keys,ms,wait){const d=document.createElement("div");d.className="atk";d.style.cssText="width:100vw;height:100vh;"+css;document.body.appendChild(d);d.animate(keys,{duration:ms,delay:wait||0,fill:"both"}).onfinish=()=>d.remove();}
 function runStrike(P0,from,to){if(!from||!to)return;const mine=P0.mine,key=mine?P0.id:+P0.id.slice(1),col=(mine?MOVES[key]||MOVES.squire:FOEMOVES[key]||FOEMOVES[0])[1],play=mine?attackFx:foeFx,T=P0.tier;
- if(calm()){play(key,from,to,{});return;}
+ if(P0.block)blockFx(P0.at,to,P0.left);
+  if(calm()){play(key,from,to,{});return;}
  if(T>=3)fxShade("background:#05010acc",[{opacity:0},{opacity:T==4?.85:.55,offset:.15},{opacity:T==4?.85:.55,offset:.85},{opacity:0}],P0.at+250);
  if(T>=3){const a=fxMid(from),{el,P,go}=fxTools(col),ms=P0.charge+80;
   go(el("","width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff,"+col+" 40%,transparent 70%);box-shadow:0 0 40px "+col),[P(a.x,a.y,.2,0,0),P(a.x,a.y,T==4?1.8:1.1,0,1,.85),P(a.x,a.y,2.4,0,0)],ms,0,"ease-in");
   for(let i=0;i<(T==4?28:12);i++){const an=i*2.4,r=110+rnd(0,70);go(el("","width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px "+col),[P(a.x+Math.cos(an)*r,a.y+Math.sin(an)*r,1,0,0),P(a.x+Math.cos(an)*r*.6,a.y+Math.sin(an)*r*.6,1.4,0,1),P(a.x,a.y,.3,0,1)],ms*.7,(i%8)*ms*.035,"ease-in");}
   if(T==4){const w=el(mine?"CHARGING…":"BEWARE…","font:800 15px system-ui;letter-spacing:3px;text-shadow:0 0 8px #000;color:#fff");go(w,[P(a.x,a.y+66,.8,0,0),P(a.x,a.y+66,1.1,0,1),P(a.x,a.y+66,1,0,0)],ms,0);}}
  const mul=[1,1,1.15,1.35,1.65][T];for(let i=0;i<P0.copies;i++)setTimeout(()=>play(key,from,to,{mul,quiet:i<P0.copies-1}),P0.charge+i*P0.gap);
- setTimeout(()=>impactFx(P0,col,to),P0.at);}
+ if(!P0.block)setTimeout(()=>impactFx(P0,col,to),P0.at);}
+// a blocked hit: a shield rises to meet the attack, and shatters when its last block is used
+function blockFx(at,to,left){const b=fxMid(to),{el,P,go}=fxTools("#7dd3fc"),up=Math.max(0,at-260);
+  const text=(t,css,dy,wait)=>go(el(t,"white-space:nowrap;color:#fff;"+css),[P(b.x,b.y+dy,calm()?1:2.2,0,0),P(b.x,b.y+dy,1,0,1,.15),P(b.x,b.y+dy,1,0,1,.8),P(b.x,b.y+dy,1,0,0)],1200,wait);
+  text("BLOCKED!","font:700 30px Almendra,Georgia,serif;-webkit-text-stroke:2px #06263c;text-shadow:0 3px 0 #000,0 0 18px #38bdf8",58,at);
+  text(left>0?left+(left>1?" blocks":" block")+" left":"Shield broken","font:800 13px system-ui;text-shadow:0 1px 3px #000",86,at+80);
+  if(calm())return;
+  const at0=(s,r,o,off)=>P(b.x,b.y,s,r,o,off),end=left>0?[at0(1,0,.9,.75),at0(1.15,0,0)]:[at0(1,0,.9,.55),at0(1.2,0,0,.58),at0(1.2,0,0)];
+  go(el("","width:96px;height:108px;background:linear-gradient(160deg,#e0f7ff,#38bdf8 45%,#0c4a6e);clip-path:polygon(50% 0,100% 16%,92% 68%,50% 100%,8% 68%,0 16%)"),[at0(.3,0,0),at0(1,0,.9,.15),at0(1,0,.9,.3),at0(1.35,-8,1,.4),at0(1,0,.9,.5),...end],850,up,"linear");
+  go(el("","width:120px;height:120px;border:5px solid #7dd3fc;border-radius:50%;box-shadow:0 0 20px #38bdf8"),[at0(.4,0,0),at0(.5,0,1,.05),at0(1.9,0,0)],480,at,"ease-out");
+  for(let i=0;i<(left>0?10:20);i++){const a=i*2.4,d=rnd(60,110),x=b.x+Math.cos(a)*d,y=b.y+Math.sin(a)*d,shard=i>=10;
+    go(el("",shard?"width:18px;height:24px;background:#38bdf8;clip-path:polygon(50% 0,100% 100%,0 70%)":"width:7px;height:7px;border-radius:50%;background:#e0f7ff;box-shadow:0 0 8px #38bdf8"),[at0(1,0,0),at0(1,0,1,.05),P(x,shard?y+60:y,.3,shard?rnd(-300,300):0,0)],shard?650:450,shard?at+220:at,"ease-out");}}
 // the guard: a shield slams down, then one "-1" plate flies in for every endless tower
 function guardFx(n,to){const b=fxMid(to),{el,P,go}=fxTools("#7dd3fc"),W=innerWidth,H=innerHeight; const word=el("BOSS GUARD!","font:700 36px Almendra,Georgia,serif;white-space:nowrap;color:#fff;-webkit-text-stroke:2px #06263c;text-shadow:0 4px 0 #000,0 0 22px #38bdf8");go(word,[P(W/2,H*.16,2.6,6,0),P(W/2,H*.16,1,3,1,.2),P(W/2,H*.16,1,3,1,.85),P(W/2,H*.14,1,3,0)],1900,0,"ease-out");
  go(el("It now takes "+n+" less damage","font:800 16px system-ui;white-space:nowrap;color:#e0f7ff;padding:5px 14px;border-radius:99px;background:#06263cee;border:2px solid #7dd3fc"),[P(W/2,H*.16+44,.5,0,0),P(W/2,H*.16+44,1,0,1,.2),P(W/2,H*.16+44,1,0,1,.85),P(W/2,H*.16+44,1,0,0)],1900,150,"ease-out");
@@ -1348,35 +1400,37 @@ function previewAttack(id){demoStrike(true,id,WD.av.find(i=>i[0]==id)[1],"🎯",
 function previewFoe(c){demoStrike(false,c,avIcon(),FB[c][1],CATS[c][0]+", "+FOEMOVES[c][0]);}
 
 // ---- side modes: Gem Pit (push your luck) and Cursed Duel (once a day)
-const PIT=[50,60,110,230,450],PDEST=20,PITFEE=120,DUELPAY=300,DUELBONUS=100,DUELTRIES=3;
+const PIT=[50,60,110,230,450,500,650,850,1100,1600],PDEST=40,PITFEE=120,DUELPAY=300,DUELBONUS=100,DUELTRIES=3;
 // stage tiers [safe door, risky door]: fl = strength, b = big battle, ab = abilities, el = full deck (e Epic+, l Legendary+, u Unique), un = enemy Utility copies
 const PITDECK=[10,30,35,20,5];
 const SPOIL=[[20,35,30,12,3],[10,30,35,20,5],[5,20,35,30,10],[0,10,30,40,20]]; // card boon odds improve each stage
 const TIER=[[{fl:4,b:0,ab:0,el:"",un:0},{fl:7,b:0,ab:0,el:"",un:1}],[{fl:6,b:0,ab:0,el:"",un:1},{fl:8,b:0,ab:1,el:"e",un:3}],[{fl:9,b:0,ab:0,el:"",un:5},{fl:10,b:0,ab:1,el:"e",un:6}],[{fl:7,b:1,ab:1,el:"e",un:4},{fl:9,b:1,ab:2,el:"e",un:5}],[{fl:8,b:1,ab:2,el:"e",un:5},{fl:10,b:1,ab:3,el:"l",un:6}]],DUELTIER={fl:1,b:1,ab:2,el:"e",un:0};
 const CURSES=["🐾 No pets","💔 You start at half HP","⚔️ Your cards lose 2 from every stat","🩸 You lose 3 HP every round","🧰 The boss carries 3 gear cards","🧬 No passives","🎲 The boss picks every stat"],DPAY=[150,250,400,600],DL={"":"Mixed deck",e:"Epic+ deck",l:"Legendary+ deck",u:"Unique deck"};
 const today=()=>new Date().toLocaleDateString("en-CA"),dayN=()=>Math.floor(Date.parse(today())/864e5),curseOff=i=>i==0&&![SV.ceq,SV.ceq2].some(n=>n&&SV.cmp[n])?"No pet equipped":i==5&&!SV.eq.some(n=>PM[n]&&SV.pas[n])?"No passive equipped":"",offered=()=>{let x=Math.imul(dayN(),2654435761)>>>0;const a=CURSES.map((c,i)=>i);for(let i=a.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=(x>>>16)%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,3);},curses=()=>(SV.dcs||[]).filter(i=>offered().includes(i)&&!curseOff(i)),duelLeft=()=>{const d=SV.duel;return d&&typeof d=="object"&&d.d==today()?(d.w?0:DUELTRIES-d.n):DUELTRIES;};
+TIER.push(...[[10,5,1,2],[11,6,1,2],[11,6,2,2],[12,7,2,2],[12,7,2,3]].map(([fl,un,a,b],i)=>[{fl,b:1,ab:a,el:"l",un},{fl:fl+1,b:1,ab:b,el:i>3?"u":"l",un:un+1}]));
+for(let i=0;i<5;i++)SPOIL.push([0,5,25,45,25]);
 const PITART='<svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="90" fill="#10183a"/><ellipse cx="100" cy="66" rx="86" ry="22" fill="#6b5a4a"/><ellipse cx="100" cy="66" rx="72" ry="16" fill="#05030a"/><g class="bob"><path d="M82 30l10-12h16l10 12-18 24z" fill="#4cc9f0"/><path d="M82 30h36M92 18l8 36 8-36" stroke="#d8f6ff" fill="none"/></g><g class="bob b2"><path d="M46 46l6-8h10l6 8-11 14z" fill="#f0abfc"/><path d="M134 40l7-9h11l7 9-12.5 16z" fill="#ffd977"/></g></svg>',
 DUELART='<svg viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="90" fill="#230a1e"/><path class="ember" d="M48 90C26 62 58 56 52 28C72 42 68 56 80 58C76 34 94 24 100 2C108 24 126 34 120 58C134 56 128 40 148 28C142 56 176 62 152 90Z" fill="#8b35e8"/><path d="M100 24c-19 0-29 12-29 27 0 10 5 14 10 17v12h38V68c5-3 10-7 10-17 0-15-10-27-29-27z" fill="#eadfc5"/><circle cx="89" cy="51" r="8" fill="#230a1e"/><circle cx="111" cy="51" r="8" fill="#230a1e"/><circle class="ember" cx="89" cy="51" r="3" fill="#ff4d6a"/><circle class="ember" cx="111" cy="51" r="3" fill="#ff4d6a"/><path d="M100 58l-5 9h10zM91 70v10M100 70v10M109 70v10" stroke="#230a1e" stroke-width="3" fill="#230a1e"/></svg>';
-const ladder=n=>'<div class="ladder">'+PIT.map((v,i)=>'<span class="'+(i<n?"lit":"")+'">💎<b>+'+v+"</b></span>").join("")+"</div>";
+const ladder=n=>'<div class="ladder">'+PIT.map((v,i)=>'<span class="'+(i<n?"lit":"")+'">'+(i>4&&n<5?"🔒":"💎")+'<b>+'+v+"</b></span>").join("")+"</div>";
 function toggleCurse(i){if(curseOff(i)||!offered().includes(i))return;const c=curses(),j=c.indexOf(i);if(j>=0)c.splice(j,1);else if(c.length<3)c.push(i);else return;SV.dcs=c;sav();R();}
 function modesHtml(){const left=duelLeft(),cs=curses(),lair=(col,art,t,body,off,fn,btn)=>'<article class="lair" style="--lc:'+col+'">'+art+"<div><h3>"+t+"</h3>"+body+(off&&fn=="duel"?limitHtml(SV.duel&&SV.duel.d==today()&&SV.duel.w?"You already won today’s duel.":"All "+DUELTRIES+" tries used."):'<button class="go" '+(off?"disabled ":"")+'onclick="startMode(\''+fn+'\')">'+btn+"</button>")+"</div></article>";
  const chips='<div class="curses">'+offered().map(i=>{const t=CURSES[i],on=cs.includes(i),why=curseOff(i);return '<button class="chip'+(on?" on":"")+'" aria-pressed="'+on+'" '+(why||(!on&&cs.length>=3)?"disabled ":"")+'onclick="toggleCurse('+i+')">'+t+(why?"<small>"+why+"</small>":"")+"</button>";}).join("")+"</div>";
  const meter='<div class="meter">'+DPAY.map((v,i)=>'<span class="'+(i<=cs.length?"lit":"")+'">'+"💀".repeat(i)+(i?"":"None")+"<b>💎 "+v+"</b></span>").join("")+"</div>";
- return '<section class="depths"><h2>Other modes</h2>'+titanCard()+tavCard()+lair("#4cc9f0",PITART,"The Gem Pit",ladder(5)+'<p class="m">Pick doors, scout foes, cash out when you dare.</p>',SV.gems<PITFEE,"pit","Descend for 💎 "+PITFEE)+lair("#a855f7",DUELART,"The Cursed Duel",'<p class="m">Today’s boss: <b>'+FB[CF[dayN()%5]][0]+"</b>. "+left+" of "+DUELTRIES+" tries left. Relics stay outside.</p><p>Today’s curses, pick any ("+cs.length+"/3). New ones tomorrow.</p>"+chips+meter+'<p class="m">+💎 '+DUELBONUS+" if you win with half HP left.</p>",!left,"duel",left?(cs.length?"Accept "+cs.length+" curse"+(cs.length>1?"s":""):"Fight without curses"):"No tries left")+"</section>";}
+ return '<section class="depths"><h2>Other modes</h2>'+titanCard()+tavCard()+lair("#4cc9f0",PITART,"The Gem Pit",ladder(0)+'<p class="m">Pick doors, scout foes, cash out when you dare.</p>',SV.gems<PITFEE,"pit","Descend for 💎 "+PITFEE)+lair("#a855f7",DUELART,"The Cursed Duel",'<p class="m">Today’s boss: <b>'+FB[CF[dayN()%5]][0]+"</b>. "+left+" of "+DUELTRIES+" tries left. Relics stay outside.</p><p>Today’s curses, pick any ("+cs.length+"/3). New ones tomorrow.</p>"+chips+meter+'<p class="m">+💎 '+DUELBONUS+" if you win with half HP left.</p>",!left,"duel",left?(cs.length?"Accept "+cs.length+" curse"+(cs.length>1?"s":""):"Fight without curses"):"No tries left")+"</section>";}
 function mkFoe(t,cat,fb,sp){const lg=g.log.slice();g.fl=t.fl;g.node={t:fb?"f":t.b?"b":"n",c:cat};enemy(!!t.b||fb);g.log=lg;const e=g.e;e.un=t.un;e.uc=t.un?CARDS.find(c=>c[4]==4&&c[5]["cat"+cat]>0):null;e.lim=g.lim;e.fb=fb;e.dl=DL[t.el];
  if(t.el){const U=uqOf(cat),byR=r=>CARDS.map((c,i)=>i).filter(i=>CARDS[i][4]==cat&&CARDS[i][2]==r),A=t.el=="e"?byR(3).concat(byR(4)):t.el=="l"?byR(4).concat(U):U;e.deck=Array.from({length:8},()=>A[rnd(0,A.length-1)]);}
  e.sp=sp||SP.slice().sort(()=>Math.random()-.5).slice(0,t.ab);return e;}
 function useFoe(e){g.e=e;g.lim=e.lim;g.node={t:e.fb?"f":e.boss?"b":"n",c:e.cat};g.phase="roll";roll();}
-function nextDoors(){g.shr=0;const T=TIER[g.n],c=()=>CF[rnd(0,4)];g.doors=[mkFoe(T[0],c()),mkFoe(T[1],c())];g.phase="pit";R();}
+function nextDoors(){g.shr=0;const T=TIER[g.n],c=()=>CF[rnd(0,4)];g.doors=[mkFoe(T[0],c()),mkFoe(T[1],c())];g.doors.forEach((e,d)=>{const n=T[d].b?d+(g.n<5?1:2+(g.n-5>>1)):0;e.xu=EPOOL().sort(()=>Math.random()-.5).slice(0,n);e.evo=g.n<5?0:g.n<8?1:2;});g.phase="pit";R();}
 function startMode(m){const duel=m=="duel";if(g||(duel?duelLeft()<=0:SV.gems<PITFEE))return;
  if(duel){const d=SV.duel&&typeof SV.duel=="object"&&SV.duel.d==today()?SV.duel:{d:today(),n:0,w:0};d.n++;SV.duel=d;track("duel");}else SV.gems-=PITFEE;sav();begin();
  const O=PITDECK;g.mode=m;g.n=0;g.pay=0;g.prize=0;const U=[],ok=PUPOOL(duel?CF[dayN()%5]:null);for(let t=0;U.length<2&&t<200;t++){const i=draw(0,1,O,1)[0];if(ok.includes(i)&&!U.includes(i))U.push(i);}g.deck=draw(0,6,O,0).concat(U).map(i=>({i,u:0}));
  if(!duel){g.cho=PCLASS.map(x=>x[0]).sort(()=>Math.random()-.5).slice(0,3);UI.pc=null;g.phase="pitclass";R();return;}
  const cs=curses();g.cn=cs.length;g.rl=null;if(cs.includes(5)){g.eq=[];g.rev=[];g.mx=g.hp=100;}if(cs.includes(6))g.curse=1;if(cs.includes(0))g.pets=[];if(cs.includes(1))g.hp=Math.ceil(g.mx/2);if(cs.includes(2))g.dc=1;if(cs.includes(3))g.bleed=1;
- const e=mkFoe(DUELTIER,CF[dayN()%5],true,[SP[(dayN()*3)%SP.length],SP[(dayN()*3+3)%SP.length]]);if(cs.includes(4)){const P=EPOOL();e.xu=P.sort(()=>Math.random()-.5).slice(0,3);}useFoe(e);}
-function modeEnd(won){const pit=g.mode=="pit";g.won=won;
+ const e=mkFoe(DUELTIER,CF[dayN()%5],true,[SP[(dayN()*3)%SP.length],SP[(dayN()*3+3)%SP.length]]);if(cs.includes(4)){const P=EPOOL();e.xu=P.sort(()=>Math.random()-.5).slice(0,3);}e.sp=e.sp.concat(OP[rnd(0,4)]);useFoe(e);}
+function modeEnd(won){g.deck.forEach(m=>delete m.off);const pit=g.mode=="pit";g.won=won;
  if(won){const e=g.e;gotE(e.key);if(e.sp&&e.sp.length)SV.ab[e.key]=[...new Set((SV.ab[e.key]||[]).concat(e.sp))];
-  if(pit){g.n++;g.prize+=Math.round(PIT[g.n-1]*(g.rk?2:1));if(g.n<5){g.mix=pitMix();g.pu=g.deck.some(canUp)?0:1;g.pk=0;g.phase="pitup";R();return;}g.over=1;SV.gems+=g.prize;}
+  if(pit){g.n++;g.prize+=Math.round(PIT[g.n-1]*(g.rk?2:1));if(g.n<10){if(g.n==5){g.hp=g.mx;say("🔓 The Depths are open: stages 6–10. You are fully healed.");}else if(g.n>5)g.hp=Math.min(g.mx,g.hp+Math.round(g.mx*.25));g.mix=pitMix();g.pu=g.deck.some(canUp)?0:1;g.pk=0;g.phase="pitup";R();return;}g.over=1;SV.gems+=g.prize;}
   else{g.over=1;g.prize=DPAY[g.cn||0]+(g.hp>=g.mx/2?DUELBONUS:0);SV.gems+=g.prize;SV.duel.w=1;SV.q.fb=SV.q.fb||{};SV.q.fb[e.key]=1;}}
  else{g.over=1;g.prize=0;}
  sav();g.phase="pit";R();}
@@ -1400,15 +1454,16 @@ function pitPick(i){if(g.phase!="pitup"||g.pk)return;const c=g.mix[i];g.deck.pus
 function pitBack(){if(g.pu&&g.pk)nextDoors();else{g.phase="pitup";R();}}
 function pitSharp(j,el){const m=g.deck[j];if(g.phase!="pitup"||g.pu||g.busy||!m||!canUp(m))return;if(el&&!calm()){g.busy=1;const r=el.getBoundingClientRect(),gg=g;el.classList.add("lvl");burst(r.left+r.width/2,r.top+r.height/2,UPC,28,240,-40,10,24);setTimeout(()=>{if(g===gg){g.busy=0;pitSharp2(j);}},950);return;}pitSharp2(j);}
 function pitSharp2(j){const m=g.deck[j];m.u++;g.pu=1;say("⬆️ "+CARDS[m.i][0]+" sharpened to +"+m.u+" (all stats +2).");g.upd=m;g.upa=1;g.phase="upgd";R();}
-function pitDel(j,el){const m=g.deck[j];if(g.phase!="pitdes"||g.busy||!m||g.prize<=PDEST||g.deck.length<=5)return;const fin=()=>{g.deck.splice(j,1);g.prize-=PDEST;say("🔥 You destroyed "+CARDS[m.i][0]+" for 💎 "+PDEST+".");g.phase="pit";R();};
+const pd=()=>PDEST*((g.dn||0)+1);
+function pitDel(j,el){const m=g.deck[j];if(g.phase!="pitdes"||g.busy||!m||g.prize<=pd()||g.deck.length<=5)return;const c=pd(),fin=()=>{g.deck.splice(j,1);g.prize-=c;g.dn=(g.dn||0)+1;say("🔥 You destroyed "+CARDS[m.i][0]+" for 💎 "+c+".");g.phase="pit";R();};
  if(el&&!calm()){g.busy=1;const r=el.getBoundingClientRect(),gg=g;el.classList.add("burn");burst(r.left+r.width/2,r.top+r.height/2,FIRE,24,220,-90,10,24);setTimeout(()=>{if(g===gg){g.busy=0;fin();}},800);return;}fin();}
-function desHtml(){return "<h1>🗑️ Destroy a card</h1>"+'<div class="card"><p>Each card costs <b>💎 '+PDEST+"</b> from the pot ("+g.prize+' left). Keep at least 5 cards.</p><div class="grid">'+g.deck.map((m,j)=>cardBtn(m,"pitDel("+j+",this)","🔥 💎 "+PDEST,g.prize<=PDEST||g.deck.length<=5)).join("")+'</div><button class="b" onclick="g.phase=\'pit\';R()">← Back</button></div>';}
+function desHtml(){return "<h1>🗑️ Destroy a card</h1>"+'<div class="card"><p>The next card costs <b>💎 '+pd()+"</b> from the pot ("+g.prize+' left). Keep at least 5 cards.</p><div class="grid">'+g.deck.map((m,j)=>cardBtn(m,"pitDel("+j+",this)","🔥 💎 "+pd(),g.prize<=pd()||g.deck.length<=5)).join("")+'</div><button class="b" onclick="g.phase=\'pit\';R()">← Back</button></div>';}
 function enter(d){if(g.phase!="pit"||g.over)return;g.rk=d;useFoe(g.doors[d]);}
 function shrine(){const c=Math.max(10,Math.round(g.prize*.25));if(g.phase!="pit"||g.over||g.shr||!g.n||g.hp>=g.mx||g.prize<=c)return;g.prize-=c;g.shr=1;g.hp=Math.min(g.mx,g.hp+Math.round(g.mx*.4));R();}
 function spoilsHtml(){return "<h1>Stage "+g.n+' cleared!</h1><div class="card"><p>Pot: <b>💎 '+g.prize+'</b>. Take both rewards.</p><p class="m">⬆️ Free upgrade: +2 to every stat of one card '+(g.pu?"✅":"")+"</p>"+(g.pu?"":'<div class="grid">'+g.deck.map((c,j)=>canUp(c)?cardBtn(c,"pitSharp("+j+",this)"):"").join("")+"</div>")+'<p class="m">🃏 Choose 1 of 6 cards and Utility cards '+(g.pk?"✅":"")+"</p>"+(g.pk?"":'<div class="grid">'+g.mix.map((c,i)=>cardBtn({i:c,u:0},"pitPick("+i+")")).join("")+"</div>")+"</div>";}
 function modeHtml(){if(g.over){const d=g.mode=="duel";return "<h1>"+(d?"Cursed Duel":"Gem Pit")+(g.won?" won!":" lost")+'</h1><div class="card"><p>'+(g.prize?"You earned 💎 "+g.prize+".":"No gems this time.")+(d&&!g.won&&duelLeft()?" You have "+duelLeft()+" tries left today.":"")+'</p><button class="go" onclick="again()">Back to the tower</button></div>';}
  const c=Math.max(10,Math.round(g.prize*.25)),door=(d,t,col)=>{const e=g.doors[d];return '<article class="lair" style="--lc:'+col+'"><div><h3>'+t+"</h3><p><b>"+e.em+" "+e.n+"</b><br><small>"+(e.boss?"Big battle, ":"")+e.dl+"</small></p>"+kit(e)+'<p class="m">Win to add 💎 '+Math.round(PIT[g.n]*(d?2:1))+' to the pot.</p><button class="go" onclick="enter('+d+')">Enter</button></div></article>';};
- return "<h1>"+(g.n?"Stage "+g.n+" cleared":"Choose a door")+'</h1><div class="card">'+ladder(g.n)+"<p>❤️ "+g.hp+"/"+g.mx+(g.n?", pot <b>💎 "+g.prize+"</b>":"")+"</p>"+(g.n?'<button class="go" onclick="cashOut()">Cash out 💎 '+g.prize+'</button><button class="b" '+(g.shr||g.hp>=g.mx||g.prize<=c?"disabled ":"")+'onclick="shrine()">⛲ Shrine: heal 40% for 💎 '+c+'</button><button class="b" '+(g.prize<=PDEST||g.deck.length<=5?"disabled ":"")+'onclick="g.phase=\'pitdes\';R()">🗑️ Destroy a card: 💎 '+PDEST+" from the pot</button>":"")+"</div>"+door(0,"🚪 Safe door","#4cc9f0")+door(1,"🔥 Risky door: pot ×2","#ef4444");}
+ return "<h1>"+(g.n?"Stage "+g.n+" cleared":"Choose a door")+'</h1><div class="card">'+ladder(g.n)+"<p>❤️ "+g.hp+"/"+g.mx+(g.n?", pot <b>💎 "+g.prize+"</b>":"")+"</p>"+(g.n?'<button class="go" onclick="cashOut()">Cash out 💎 '+g.prize+'</button><button class="b" '+(g.shr||g.hp>=g.mx||g.prize<=c?"disabled ":"")+'onclick="shrine()">⛲ Shrine: heal 40% for 💎 '+c+'</button><button class="b" '+(g.prize<=pd()||g.deck.length<=5?"disabled ":"")+'onclick="g.phase=\'pitdes\';R()">🗑️ Destroy a card: 💎 '+pd()+" from the pot</button>":"")+"</div>"+door(0,"🚪 Safe door","#4cc9f0")+door(1,"🔥 Risky door: pot ×2","#ef4444");}
 function useSlot(n){if(n==SLOT||g)return;try{localStorage.setItem("tod-slot",n);location.reload();}catch(x){}}
 function clearSlot(){try{localStorage.removeItem(SKEY);localStorage.removeItem(RK);}catch(x){}location.reload();}
 function unlockAll(){SV.c=CARDS.map(c=>c[0]);SV.e=enemyNames();PAS.forEach(p=>SV.pas[p[0]]=SV.pas[p[0]]||1);CMP.forEach(c=>SV.cmp[c[0]]=SV.cmp[c[0]]||1);cosKeys().forEach(k=>SV.wd.u[k]=1);
@@ -1448,11 +1503,12 @@ function R(){cos();document.body.classList.toggle("ingame",!!g);if(g&&g.phase=="
   if(at&&!calm())at.animate([{translate:"0 0",scale:"1"},{translate:P0.mine?"-6px 8px":"6px -8px",scale:".9",offset:.4},{translate:P0.mine?"14px -10px":"-16px 10px",scale:"1.35",offset:.75},{translate:"0 0",scale:"1"}],{duration:420,delay:P0.charge});
   if(me&&foe)ensureSeen(me,foe);runStrike(P0,at,P0.mine?foe:me);setTimeout(()=>{if(g!==gg||g.hold!==H)return;g.hold=null;g.flipped=1;R();if(H.guard){const f=q(".pt");if(f)guardFx(H.guard,f);}},P0.at);},450);}let h="";
  if(!g){document.getElementById("pop").innerHTML=modal();h=RS?resumeHtml()+'<button class="b" onclick="pop({saves:1})">👤 Save slots</button>':homeHtml();}
- else{if(!g.pets){g.pets=g.cmp?[g.cmp]:[];g.ux=g.cu?{[g.cmp]:1}:{};}const p=g.phase,e=g.e;h=hd();g.deck.forEach(m=>m.loan>=0||gotC(CARDS[m.i][0]));
+ else{if(!g.pets){g.pets=g.cmp?[g.cmp]:[];g.ux=g.cu?{[g.cmp]:1}:{};}const p=g.phase,e=g.e;h=hd()+sets();g.deck.forEach(m=>m.loan>=0||gotC(CARDS[m.i][0]));
   const log='<div class="log">'+(g.hold&&g.phase=="reveal"?g.hold.log:g.log).map(x=>"<p>"+x+"</p>").join("")+"</div>";
   const pickGrid='<div class="grid">'+g.opts.map((o,i)=>cardBtn({i:o,u:0},"take("+i+")")).join("")+"</div>";
   if(p=="draft")h+="<h1>Draft your inventory</h1>"+'<p class="m">Pick card '+(g.deck.length+1)+" of 5.</p>"+odds(OA)+pickGrid;
-  else if(p=="reward")h+="<h1>Victory!</h1>"+log+'<p class="m">Add one card to your inventory:</p>'+odds(rw(g.e.boss?OB:OA,g.e.boss?OBE:OAE))+pickGrid;
+  else if(p=="reward")h+="<h1>Victory!</h1>"+log+'<p class="m">Add one card to your inventory:</p>'+odds(g.node.t=="x"?EW:rw(g.e.boss?OB:OA,g.e.boss?OBE:OAE))+pickGrid;
+  else if(p=="story")h+=storyHtml();
   else if(p=="map")h+='<h1 class="mh">'+(g.endless?"Endless · Tower "+(g.tw-3):"Tower "+g.tw+" of 3")+'</h1><p class="m" style="text-align:center;margin:0">Choose a highlighted location</p>'+mapHtml()+'<p class="m">'+Object.values(NT).map(t=>t[0]+" "+t[1]).join(" · ")+'</p><p class="m">✨ Bright, labeled stages with a glowing ring are the ones you can choose. Dark, faded ones are out of reach.'+(g.endless&&g.tw-3>=FOG?" 🌫️ Fog of the Void: you only see the stages right after your position.":"")+"</p>"+eqRun()+log+leaveHtml();
   else if(p=="rest")h+="<h1>🛏️ Rest stop</h1>"+log+'<button class="b" onclick="rest(\'h\')">❤️ Heal '+Math.min(Math.round(g.mx*.4),g.mx-g.hp)+" HP</button>"+'<button class="b" onclick="rest(\'u\')">⬆️ Upgrade a card: +2 to all stats (max 20, Unique cards have no limit)</button>';
   else if(p=="upg")h+="<h1>⬆️ Upgrade a card</h1>"+'<div class="grid">'+g.deck.map((m,j)=>{if(isU(m.i))return"";const n=sv({i:m.i,u:m.u+1}),ok=canUp(m);return cardBtn(m,"upg("+j+",this)",ok?"⬆️ "+n.join(" / "):"Maxed",!ok);}).join("")+'</div><button class="b" onclick="g.phase=\'rest\';R()">← Back</button>';
@@ -1474,7 +1530,7 @@ function R(){cos();document.body.classList.toggle("ingame",!!g);if(g&&g.phase=="
   else if(p=="pitdes")h+=desHtml();
   else if(p=="win")h+="<h1>🎉 All 3 towers conquered!</h1>"+log+(g.gem?'<p class="m">💎 +'+g.gem+" gems earned this run.</p>":"")+'<p class="m">Want to keep going? Endless mode keeps climbing new towers at last-tower difficulty.</p><button class="b" onclick="goEndless()">♾️ Enter Endless Mode</button><button class="b" onclick="again()">🏁 End run and play again</button>';
   else{
-   h+='<h1 style="font-size:26px;margin:4px 0">'+(g.mode=="pit"?"Gem Pit: fight "+(g.n+1)+" of 5":g.mode?"Cursed Duel":"Tower "+g.tw+" · "+(g.node.t=="f"?"Final boss":"Floor "+(g.fl+1)))+'</h1>'+(g.lim?'<p class="m" style="margin:0 0 4px">⏳ Round '+Math.min(g.rd+(g.phase=="reveal"?0:1),g.lim)+" of "+g.lim+" ("+Math.round(g.lim/2)+" picks each)"+(g.rd>=g.lim-4?" · running out of time!":"")+"</p>":"")+'<div class="tw">'+Array.from({length:10},(_,i)=>'<span class="'+(i<g.fl?"d":i==g.fl?"c":"")+'"></span>').join("")+"</div>"+arena(p=="pick"||p=="botpick"||p=="reveal");
+   h+='<h1 style="font-size:26px;margin:4px 0">'+(g.mode=="pit"?"Gem Pit: fight "+(g.n+1)+" of "+(g.n<5?5:10):g.mode?"Cursed Duel":"Tower "+g.tw+" · "+(g.node.t=="f"?"Final boss":"Floor "+(g.fl+1)))+'</h1>'+(g.lim?'<p class="m" style="margin:0 0 4px">⏳ Round '+Math.min(g.rd+(g.phase=="reveal"?0:1),g.lim)+" of "+g.lim+" ("+Math.round(g.lim/2)+" picks each)"+(g.rd>=g.lim-4?" · running out of time!":"")+"</p>":"")+'<div class="tw">'+Array.from({length:10},(_,i)=>'<span class="'+(i<g.fl?"d":i==g.fl?"c":"")+'"></span>').join("")+"</div>"+arena(p=="pick"||p=="botpick"||p=="reveal");
    if(p=="roll"||p=="rolling"||p=="rolled")h+='<div class="gmo dice"><div class="gmb dcb"><div class="dwrap'+(wCur("ds")[0]=="devil"?" firehost":"")+'"><div id="die" class="die'+(p=="rolling"?" spin":p=="rolled"?" land":"")+'">'+(p=="rolled"?DIE[g.die-1]:"🎲")+'</div></div><p class="m" style="margin:4px 0 0;min-height:42px">'+(p=="rolled"?(g.att=="you"?"You pick first!":e.n+" picks first!"):"Rolling to see who picks first…")+"</p></div></div>";
    if(g.note)h+='<div class="gmo"><div class="gmb" id="note">'+g.note+'<button class="go" onclick="okNote()">OK</button></div></div>';
    h+='<button class="tb sm" onclick="UI.bl=!UI.bl;R()">📜 Battle log '+(UI.bl?"▲":"▼")+"</button>"+(UI.bl?log:"")+'<button class="tb sm" onclick="UI.eqv=!UI.eqv;R()">🧬 Equipped '+(UI.eqv?"▲":"▼")+"</button>"+(UI.eqv?eqRun():"");
